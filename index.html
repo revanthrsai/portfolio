@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#030809">
 <title>Revanth Sai Rayapati — The Quantum Particle</title>
-<meta name="description" content="Software engineer Revanth Sai Rayapati builds backend systems and interactive tools for payments. Explore ISO 20022 Academy and RISOPAY.">
+<meta name="description" content="Software engineer Revanth Sai Rayapati builds backend systems and interactive tools for payments. Explore his work at Volante Technologies and ISO 20022 Academy.">
 <link rel="icon" href="mark.svg">
 <link rel="stylesheet" href="style.css">
 <body>
@@ -17,16 +17,16 @@
 <canvas id="sky" aria-hidden="true"></canvas>
 <header>
 <a class="brand" href="#home"><img src="mark.svg" alt="">The Quantum Particle</a>
-<nav><a href="#home">Home</a><a href="#work">Work</a><a href="#about">About</a></nav>
+<nav aria-label="Main"><a href="#home" aria-current="location">Home</a><a href="#about">About</a><a href="#work">Experience</a><a href="#project">Project</a></nav>
 <a class="contact" href="#contact">Get in touch <svg><use href="#out"/></svg></a>
 <button class="menu circle" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></svg></button>
 </header>
 <div class="intro">
 <div class="eyebrow">Software Engineer</div>
 <h1>Revanth Sai<br>Rayapati<span>.</span></h1>
-<p>I build backend systems and interactive tools for the world of payments.</p>
+<p>I build payment systems at Volante Technologies and teach financial messaging through ISO 20022 Academy.</p>
 <div class="actions">
-<a class="primary" href="#work">Explore work <svg class="down"><use href="#arrow"/></svg></a>
+<a class="primary" href="#about">About me <svg class="down"><use href="#arrow"/></svg></a>
 <a class="circle" aria-label="GitHub" href="https://github.com/revanthrsai"><svg viewBox="0 0 24 24" class="solid"><path d="M12 1a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.24.77-.54v-2.1c-3.14.68-3.8-1.33-3.8-1.33-.52-1.3-1.26-1.65-1.26-1.65-1.02-.7.08-.69.08-.69 1.14.08 1.74 1.17 1.74 1.17 1.01 1.73 2.65 1.23 3.3.94.1-.73.4-1.23.72-1.51-2.51-.29-5.15-1.26-5.15-5.6 0-1.24.44-2.25 1.17-3.05-.11-.29-.5-1.44.11-3 0 0 .96-.31 3.1 1.16a10.9 10.9 0 0 1 5.64 0c2.14-1.47 3.1-1.16 3.1-1.16.61 1.56.22 2.71.11 3 .72.8 1.16 1.81 1.16 3.05 0 4.35-2.65 5.31-5.17 5.59.41.35.77 1.04.77 2.1v3.08c0 .3.2.65.78.54A11.25 11.25 0 0 0 12 1Z"/></svg></a>
 <a class="circle" aria-label="LinkedIn" href="https://www.linkedin.com/in/revanth-sai-2002/"><svg class="solid" viewBox="0 0 24 24"><path d="M3 2h18q1 0 1 1v18q0 1-1 1H3q-1 0-1-1V3q0-1 1-1m2 7v10h3V9zm1.5-5a1.8 1.8 0 1 0 .001 3.6A1.8 1.8 0 0 0 6.5 4M10 9v10h3v-5c0-3.4 3.6-3.6 3.6-.2V19h3v-6c0-5-4.8-5.1-6.6-3V9z" fill-rule="evenodd"/></svg></a>
 </div></div>
@@ -35,21 +35,85 @@
 <div class="scene"><span id="label" aria-live="polite">01 / Singularity</span><button id="prev" class="circle" aria-label="Previous particle scene"><svg style="transform:rotate(180deg)"><use href="#arrow"/></svg></button><button id="next" class="circle" aria-label="Next particle scene"><svg><use href="#arrow"/></svg></button></div>
 </div>
 </section>
-<section class="block" id="work"><div class="eyebrow">Selected work</div>
-<h2>Projects<span>.</span></h2>
-<div class="grid">
-<article><div class="plate"><canvas aria-hidden="true"></canvas><strong>ISO 20022<br>Academy</strong></div>
-<h3>ISO 20022 Academy</h3><p>My study notes grew into an interactive guide to payment messages. Explore the message dictionary, work through examples or try the SWIFT MT and ISO 20022 translator.</p>
-<a class="more" href="https://iso20022academy.in/">Visit Academy <svg><use href="#out"/></svg></a></article>
-<article><div class="plate"><canvas aria-hidden="true"></canvas><strong>RISOPAY</strong></div>
-<h3>RISOPAY</h3><p>A payments backend where I explore how to identify and track transactions using Java, Spring Boot and PostgreSQL.</p>
-<details><summary>Engineering notes</summary><p>What happens when two payments arrive at the same instant? One part of my work on RISOPAY is testing database sequences for assigning distinct identifiers. I use an isolated PostgreSQL instance to check how those sequences behave after a migration.</p></details></article>
-</div></section>
-<section class="block" id="about"><div class="eyebrow">About me</div><h2>Behind the particle<span>.</span></h2>
-<p>I’m Revanth, a software engineer working in payments. I like following a transaction past the API response to understand what the receiving bank sees and how the two systems agree on what happened.</p><p>I learn by building. I started ISO 20022 Academy as a collection of notes. Now I use examples to show how individual fields in a message relate to a real payment. I’m now exploring cloud architecture on AWS.</p>
+<section class="block bio" id="about" aria-labelledby="bio-heading">
+  <div class="eyebrow">About me</div>
+  <h2 id="bio-heading">Behind the particle<span>.</span></h2>
+  <p>I’m Revanth Sai Rayapati, a software engineer working in payments. I like tracing a payment from the moment someone clicks Send to the message that arrives at the receiving bank.</p>
+  <p>How do two banks using different systems agree on what a payment means? I work on that problem at Volante and share what I learn through ISO 20022 Academy.</p>
+</section>
+<section class="block" id="work" aria-labelledby="career-heading">
+  <div class="eyebrow">Experience</div>
+  <h2 id="career-heading">My work journey<span>.</span></h2>
+  <div class="employer"><h3>Volante Technologies</h3><span>2024 – Present</span></div>
+  <ol class="timeline">
+    <li>
+      <div class="role"><h4>Software Engineer</h4><span><time datetime="2024-06">Jun 2024</time> – Present</span></div>
+      <p>I build adapters that translate payment messages between banks’ existing systems and ISO 20022 formats. I also work on domestic and cross-border batch payments, applying business rules and tracking down formatting errors that can interrupt processing.</p>
+      <p>I’ve automated message reports and routine server and queue operations with scripts.</p>
+    </li>
+    <li>
+      <div class="role"><h4>Software Trainee <small>Internship</small></h4><span><time datetime="2024-02">Feb 2024</time> – <time datetime="2024-04">Apr 2024</time></span></div>
+      <p>I helped move transaction monitoring from the ELK stack to New Relic. I built dashboards, log queries and alerts to help engineers trace payment issues.</p>
+    </li>
+  </ol>
+</section>
+<section class="block" id="project" aria-labelledby="project-heading">
+  <div class="eyebrow">Featured project</div>
+  <article class="academy">
+    <div class="plate" aria-hidden="true"><canvas></canvas><strong>ISO 20022<br>Academy</strong></div>
+    <div>
+      <div class="status">Live project · Founder</div>
+      <h2 id="project-heading">ISO 20022 Academy<span>.</span></h2>
+      <p>My study notes grew into a learning platform for payments professionals and engineers. Follow a payment through sample messages, look up unfamiliar fields in the glossary, or try translating between SWIFT MT and ISO 20022.</p>
+      <a class="primary" href="https://iso20022academy.in/">Visit Academy <svg><use href="#out"/></svg></a>
+    </div>
+  </article>
 </section>
 <section class="block" id="contact"><div class="eyebrow">Contact</div><h2>Get in touch<span>.</span></h2><p>Working on a payments problem or have a question about the Academy? Send me a message.</p><a class="primary" href="https://www.linkedin.com/in/revanth-sai-2002/">Connect on LinkedIn <svg><use href="#out"/></svg></a></section>
 </main>
 <footer>© Revanth Sai Rayapati <a href="#home">Back to top ↑</a></footer>
+<script>
+// Keep deep links usable without adding section fragments to browser history.
+(() => {
+  const sections = [...document.querySelectorAll('main > section[id]')];
+  const navLinks = document.querySelectorAll('nav a');
+  function highlight() {
+    const active = sections.filter(s => s.getBoundingClientRect().top <= innerHeight * .32).pop() || sections[0];
+    for (const link of navLinks) {
+      if (link.hash === '#' + active.id) link.setAttribute('aria-current','location');
+      else link.removeAttribute('aria-current');
+    }
+  }
+  function visit(hash, instant) {
+    const section = sections.find(s => '#' + s.id === hash);
+    if (!section) return false;
+    if (location.hash) {
+      try {
+        history.replaceState(history.state, '', location.href.split('#')[0]);
+      } catch (error) {
+        // Some local-file viewers prohibit rewriting the URL. Keep scrolling usable.
+        if (location.protocol !== 'file:' || error.name !== 'SecurityError') throw error;
+      }
+    }
+    section.tabIndex = -1;
+    section.focus({preventScroll:true});
+    section.scrollIntoView({behavior:instant ? 'instant' : 'auto'});
+    return true;
+  }
+  document.querySelectorAll('a[href^="#"]').forEach(link => {
+    link.addEventListener('click', e => {
+      if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      if (visit(link.hash,false)) e.preventDefault();
+    });
+  });
+  function readLink() {
+    if (location.hash) visit(location.hash,true);
+    highlight();
+  }
+  window.addEventListener('load',readLink);
+  window.addEventListener('hashchange',readLink);
+  window.addEventListener('scroll',highlight,{passive:true});
+  window.addEventListener('resize',highlight);
+})();
+</script>
 <script src="particles.js"></script></body></html>
-
