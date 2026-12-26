@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#030809">
+<title>Revanth Sai Rayapati — The Quantum Particle</title>
+<meta name="description" content="Software engineer Revanth Sai Rayapati builds backend systems and interactive tools for payments. Explore ISO 20022 Academy and RISOPAY.">
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="style.css">
+<body>
+<svg aria-hidden="true" style="position:absolute;width:0;height:0"><defs>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12H20M13 5l7 7-7 7"/></symbol>
+<symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+</defs></svg>
+<main>
+<section id="home">
+<canvas id="sky" aria-hidden="true"></canvas>
+<header>
+<a class="brand" href="#home"><img src="mark.svg" alt="">The Quantum Particle</a>
+<nav><a href="#home">Home</a><a href="#work">Work</a><a href="#about">About</a></nav>
+<a class="contact" href="#contact">Get in touch <svg><use href="#out"/></svg></a>
+<button class="menu circle" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></svg></button>
+</header>
+<div class="intro">
+<div class="eyebrow">Software Engineer</div>
+<h1>Revanth Sai<br>Rayapati<span>.</span></h1>
+<p>I build backend systems and interactive tools for the world of payments.</p>
+<div class="actions">
+<a class="primary" href="#work">Explore work <svg class="down"><use href="#arrow"/></svg></a>
+<a class="circle" aria-label="GitHub" href="https://github.com/revanthrsai"><svg viewBox="0 0 24 24" class="solid"><path d="M12 1a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.24.77-.54v-2.1c-3.14.68-3.8-1.33-3.8-1.33-.52-1.3-1.26-1.65-1.26-1.65-1.02-.7.08-.69.08-.69 1.14.08 1.74 1.17 1.74 1.17 1.01 1.73 2.65 1.23 3.3.94.1-.73.4-1.23.72-1.51-2.51-.29-5.15-1.26-5.15-5.6 0-1.24.44-2.25 1.17-3.05-.11-.29-.5-1.44.11-3 0 0 .96-.31 3.1 1.16a10.9 10.9 0 0 1 5.64 0c2.14-1.47 3.1-1.16 3.1-1.16.61 1.56.22 2.71.11 3 .72.8 1.16 1.81 1.16 3.05 0 4.35-2.65 5.31-5.17 5.59.41.35.77 1.04.77 2.1v3.08c0 .3.2.65.78.54A11.25 11.25 0 0 0 12 1Z"/></svg></a>
+<a class="circle" aria-label="LinkedIn" href="https://www.linkedin.com/in/revanth-sai-2002/"><svg class="solid" viewBox="0 0 24 24"><path d="M3 2h18q1 0 1 1v18q0 1-1 1H3q-1 0-1-1V3q0-1 1-1m2 7v10h3V9zm1.5-5a1.8 1.8 0 1 0 .001 3.6A1.8 1.8 0 0 0 6.5 4M10 9v10h3v-5c0-3.4 3.6-3.6 3.6-.2V19h3v-6c0-5-4.8-5.1-6.6-3V9z" fill-rule="evenodd"/></svg></a>
+</div></div>
+<div class="bottom">
+<button id="pause" aria-label="Pause animation"><span></span><b>Pause motion</b></button>
+<div class="scene"><span id="label" aria-live="polite">01 / Singularity</span><button id="prev" class="circle" aria-label="Previous particle scene"><svg style="transform:rotate(180deg)"><use href="#arrow"/></svg></button><button id="next" class="circle" aria-label="Next particle scene"><svg><use href="#arrow"/></svg></button></div>
+</div>
+</section>
+<section class="block" id="work"><div class="eyebrow">Selected work</div>
+<h2>Projects<span>.</span></h2>
+<div class="grid">
+<article><div class="plate"><canvas aria-hidden="true"></canvas><strong>ISO 20022<br>Academy</strong></div>
+<h3>ISO 20022 Academy</h3><p>My study notes grew into an interactive guide to payment messages. Explore the message dictionary, work through examples or try the SWIFT MT and ISO 20022 translator.</p>
+<a class="more" href="https://iso20022academy.in/">Visit Academy <svg><use href="#out"/></svg></a></article>
+<article><div class="plate"><canvas aria-hidden="true"></canvas><strong>RISOPAY</strong></div>
+<h3>RISOPAY</h3><p>A payments backend where I explore how to identify and track transactions using Java, Spring Boot and PostgreSQL.</p>
+<details><summary>Engineering notes</summary><p>What happens when two payments arrive at the same instant? One part of my work on RISOPAY is testing database sequences for assigning distinct identifiers. I use an isolated PostgreSQL instance to check how those sequences behave after a migration.</p></details></article>
+</div></section>
+<section class="block" id="about"><div class="eyebrow">About me</div><h2>Behind the particle<span>.</span></h2>
+<p>I’m Revanth, a software engineer working in payments. I like following a transaction past the API response to understand what the receiving bank sees and how the two systems agree on what happened.</p><p>I learn by building. I started ISO 20022 Academy as a collection of notes. Now I use examples to show how individual fields in a message relate to a real payment. I’m now exploring cloud architecture on AWS.</p>
+</section>
+<section class="block" id="contact"><div class="eyebrow">Contact</div><h2>Get in touch<span>.</span></h2><p>Working on a payments problem or have a question about the Academy? Send me a message.</p><a class="primary" href="https://www.linkedin.com/in/revanth-sai-2002/">Connect on LinkedIn <svg><use href="#out"/></svg></a></section>
+</main>
+<footer>© Revanth Sai Rayapati <a href="#home">Back to top ↑</a></footer>
+<script src="particles.js"></script></body></html>
+
