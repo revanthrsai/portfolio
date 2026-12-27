@@ -1,0 +1,31 @@
+/* The two steps of the Workshop use the existing amber project accent. */
+.payment-lab { --wash:color-mix(in srgb,var(--accent) 7%,var(--panel)); overflow-wrap:anywhere }
+.payment-lab .bench-nav,.transfer-slip,.wire-grid { display:flex; align-items:center; gap:16px; justify-content:space-between; flex-wrap:wrap }
+.bench-nav span,.transfer-slip small,.transfer-slip label,.wire-grid small { display:block; font:600 14px/1.5 Consolas,monospace; letter-spacing:.06em; text-transform:uppercase; color:var(--accent) }
+.payment-lab .panel { margin-bottom:40px }
+.transfer-slip { max-width:900px; padding:20px clamp(16px,3vw,36px); margin-top:30px; background:var(--wash); border-radius:16px; border:1px solid var(--rule) }
+.transfer-slip strong,.wire-grid strong { display:block; font-size:clamp(19px,2vw,27px); letter-spacing:-.035em; margin-top:6px }
+.transfer-slip select { font-size:20px; font-weight:700; margin-top:6px; padding:7px 14px }
+.payment-lab p.fine { font-size:15px; max-width:82ch; color:var(--secondary) }
+.wire-grid { align-items:stretch }
+.wire-grid>div { flex:1 1 240px; min-width:0; padding:20px; background:var(--paper); border-radius:16px; border:1px solid var(--rule) }
+.wire-grid pre { white-space:pre-wrap; overflow-wrap:anywhere; font:clamp(14px,1.25vw,18px)/1.8 Consolas,monospace; margin:10px 0 0 }
+.wire-grid mark { background:#ffe2af; color:#713500; font-weight:bold }
+.payment-lab .scenario { display:flex; align-items:center; gap:12px; cursor:pointer; padding:12px 0; font-weight:600 }
+.scenario input { flex:none; height:20px; width:20px; accent-color:var(--accent); margin:0 }
+.verdict { display:block; background:#e7f5ef; color:#145c4c; padding:16px 20px; border-radius:12px; line-height:1.65; margin:16px 0 }
+.verdict.hold { background:#fff0eb; color:#8c3116 }
+.verdict strong { display:block; margin-bottom:8px }
+#trail { margin-bottom:16px }
+#inspector #eras button[aria-pressed=true],#parts button[aria-pressed=true] { background:var(--accent); color:white; border-color:var(--accent) }
+#engineering { margin:26px 0 8px }
+.payment-lab summary { min-height:46px; color:var(--accent) }
+.payment-lab .panel .primary { color:white }
+@media(max-width:700px) {
+  .payment-lab .bench-nav { gap:12px }
+  .payment-lab .row { gap:8px }
+  .payment-lab .row button { font-size:14px; padding:10px 12px }
+  .transfer-slip { display:grid; grid-template-columns:1fr 1fr }
+  .transfer-slip div:nth-child(2) { grid-column:1/-1; grid-row:2 }
+  .wire-grid>div { padding:14px }
+}

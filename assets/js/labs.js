@@ -77,65 +77,6 @@
     update()
   }
 
-  const samples = {
-    'pacs.008':['001.08','FIToFICstmrCdtTrf','<CdtTrfTxInf>\n      <IntrBkSttlmAmt Ccy="USD">1250.00</IntrBkSttlmAmt>\n      <Dbtr><Nm>Sample Trading</Nm></Dbtr>\n      <Cdtr><Nm>Demo Imports</Nm></Cdtr>\n    </CdtTrfTxInf>'],
-    'pacs.009':['001.08','FICdtTrf','<CdtTrfTxInf>\n      <IntrBkSttlmAmt Ccy="USD">500000.00</IntrBkSttlmAmt>\n    </CdtTrfTxInf>'],
-    'camt.053':['001.08','BkToCstmrStmt','<Stmt>\n      <Id>DEMO-053</Id>\n      <Ntry><Amt Ccy="USD">1250.00</Amt><CdtDbtInd>CRDT</CdtDbtInd></Ntry>\n    </Stmt>']
-  }
-  const mock = n => btoa(Array.from({length:n},(_,i)=>String.fromCharCode((i*73+29)%256)).join(''))
-  const classic = ['ECDSA P-256',mock(64)], pq = ['ML-DSA-65',mock(3309)]
-  const rsa = ['RSA-2048',mock(256)]
-  const requested = new URLSearchParams(location.search).get('message')
-  const incoming = Object.hasOwn(samples,requested)
-  if(incoming) el('message').value = requested
-  function render(era) {
-    const baseline = el('baseline').selectedIndex ? rsa : classic
-    const profiles = [[baseline],[classic,pq],[pq]]
-    el('baseline').onchange = () => render(era)
-    const type = el('message').value
-    const [version,root,body] = samples[type]
-    const id = type+'.'+version
-    const start = `<Envelope>
- <AppHdr>
-  <Fr>EBILAEAD</Fr>
-  <To>HDFCINBB</To>
-  <MsgDefIdr>${id}</MsgDefIdr>
-`
-    const end = `
- </AppHdr>
- <Document xmlns="urn:iso:std:iso:20022:tech:xsd:${id}">
-  <${root}>
-    ${body}
-  </${root}>
- </Document>
-</Envelope>`
-    const signatures = p => '  <Sgntr>\n'+profiles[p].map(([name,data])=>'   <Signature algorithm="'+name+'">'+data+'</Signature>').join('\n')+'\n  </Sgntr>'
-    const size = p => new TextEncoder().encode(start+signatures(p)+end).length
-    const bytes = size(era), growth = Math.round((bytes/size(0)-1)*100)
-    const mark = document.createElement('mark')
-    mark.textContent = signatures(era)
-    el('xml').replaceChildren(start,mark,end)
-    el('xml').scrollTop = 0
-    el('scheme').textContent = profiles[era].map(s=>s[0]).join(' + ')
-    const lessons = {'pacs.008':'301-pacs-008','pacs.009':'312-pacs-009-cover','camt.053':'311-camt-053-reconciliation'}
-    el('master').href = 'https://iso20022academy.in/library/'+lessons[type]+'/'
-    const amount = type==='pacs.009'?'USD 500,000':'USD 1,250'
-    el('explain').textContent = [
-      'The classical example uses '+baseline[0]+' ('+(baseline===rsa?256:64)+' signature bytes).',
-      'The transition example includes both ECDSA and ML-DSA signatures for a migration trial.',
-      'ML-DSA-65 uses 3,309 signature bytes. Base64 turns those bytes into 4,412 characters before XML tags.'
-    ][era]+' The '+type+' still shows '+amount+'.'
-    el('master').textContent = 'New to '+type+'? Explore the fields in ISO 20022 Academy →'
-    const gauges = [['XML payload',bytes,6000,bytes+' B · +'+growth+'% vs '+baseline[0]],['4 KiB queue',bytes,4096,bytes>4096?'Overflow by '+(bytes-4096)+' B':'Fits · '+(4096-bytes)+' B free'],['Simulated verification',[baseline===rsa?45:80,130,50][era],150,[80,130,50][era]+' µs']]
-    el('metrics').innerHTML = '<strong>'+['Legacy signature · migration needed','Dual signatures · transition example','Post-quantum signature · pair with an authenticated channel using ML-KEM-768'][era]+'</strong>'+gauges.map(([label,v,max,value])=>`<p>${label}<br><b>${value}</b><progress aria-label="${label}" max="${max}" value="${v}" class="${v>max?'warn':''}"></progress></p>`).join('')
-    Array.from(el('eras').children).forEach((b,i)=>{
-      b.setAttribute('aria-pressed',i===era)
-      b.onclick = () => render(i)
-    })
-    el('message').onchange = () => render(era)
-  }
-  render(incoming?2:0)
-
   // Landing sections scroll together. A lesson or instrument takes over the main view.
   const landing = ['home','particle','notebook','workshop','observatory','humour']
   const views = {
@@ -163,7 +104,7 @@
   function route(event) {
     const [raw,arg] = location.hash.slice(1).split('/')
     let page = Object.hasOwn(aliases,raw)?aliases[raw]:raw
-    if (!page && incoming) page='sandbox'
+    if (!page && workshop.incoming) page='sandbox'
     if(page==='notebook' && arg==='return') page='learning'
     const index = Number(arg)-1
     if(page==='note' && !(Number.isInteger(index) && notes[index])) page='learning'
@@ -186,8 +127,7 @@
     }
     if(page==='note') read(index)
     if(page==='sandbox' && arg==='payment') {
-      el('message').value='pacs.008'
-      render(0)
+      workshop.carryPayment()
     }
     const view = el(views[page][0])
     highlight(views[page][1])

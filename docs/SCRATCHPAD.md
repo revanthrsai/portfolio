@@ -38,3 +38,7 @@ The Windows command length limit required writing the five acts separately. Each
 Model limits include ideal measurement and detection assumptions, illustrative operational gates and fictional capacities. The BB84 activity stops at sifting, E91 illustrates event allocation, and migration activities use simulated outcomes only. The final payment uses a simplified single ledger. Figures based on FIPS 203, 204 and 205 are raw lengths unless an encoding is shown. Keep reference links and scope notes alongside the lessons.
 
 Verification covered all 442 distinct control combinations across the 29 new lessons, including empty sample handling, the 11% demonstration boundary, queue sizes, worker rounds and duplicate delivery. Recheck these cases when assumptions change.
+
+## Workshop walkthrough
+
+The homepage opens #translation. #sandbox/payment carries the chosen rent amount and pre-signing mistake in memory. The original #sandbox link still opens the inspector directly. The signature check models equality of the covered fields with trusted keys assumed. Queue measurements are based on rendered XML, and are separate from the business decision. No live signature verification or settlement.

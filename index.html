@@ -8,6 +8,7 @@
 <meta name="description" content="Revanth Sai Rayapati’s engineering hub. Explore ISO 20022 payments, post-quantum signatures and quantum key distribution through 30 field notes and interactive labs.">
 <link rel="icon" href="assets/images/mark.svg">
 <link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/workshop.css">
 <script>
   if (!location.search && !location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     document.documentElement.classList.add('arriving');
@@ -94,40 +95,77 @@
       <div class="status">Live project · Founder</div>
       <h3 id="project-heading">ISO 20022 Academy<span>.</span></h3>
       <p>What started as my study notes is now an interactive guide to financial messaging. Explore a sample payment, look up individual fields, or translate between SWIFT MT and ISO 20022 messages.</p>
-      <div class="row"><a class="primary" href="https://iso20022academy.in/" target="_blank" rel="noopener noreferrer">Visit Academy ↗</a><a class="primary" href="#sandbox">Quantum Era →</a></div>
+      <div class="row"><a class="primary" href="https://iso20022academy.in/" target="_blank" rel="noopener noreferrer">Visit Academy ↗</a><a class="primary" href="#translation">Quantum Era →</a></div>
     </div>
   </article>
 </section>
-<section id="translation" class="block">
-  <a class="back" href="#workshop">← Workshop</a>
-  <h2>One payment, two formats</h2>
-  <p>A customer sends USD 1,250. The sending bank writes the amount in SWIFT MT103. The receiving system expects ISO 20022 XML. A translator maps the same information into the fields that system understands.</p>
-  <div class="cards pair">
-    <div class="lesson"><small>Before · MT103</small><h3>Field 32A</h3><code>:32A:261228<mark>USD1250,00</mark></code><p>The date, currency and amount share one line. The comma separates dollars from cents.</p></div>
-    <div class="lesson"><small>After · pacs.008</small><h3>Settlement amount</h3><code>&lt;IntrBkSttlmAmt Ccy="<mark>USD</mark>"&gt;<mark>1250.00</mark>&lt;/IntrBkSttlmAmt&gt;</code><p>The currency is an attribute. The amount uses a decimal point. The settlement date goes in a separate field.</p></div>
+<section id="translation" class="block payment-lab">
+  <div class="bench-nav"><a class="back" href="#workshop">← Workshop</a><span>01 / 02 · Translation</span></div>
+  <h2>One rent payment, two formats</h2>
+  <p>Bob lives in Dubai. He sends Sweety his share of the rent. His bank’s older system writes a payment instruction in <strong>MT103</strong>, a SWIFT message format. The next system reads <strong>pacs.008</strong>, an ISO 20022 customer transfer written in XML.</p>
+  <p>Imagine translating a letter into another language, then signing it. <strong>Translation</strong> helps the reader understand it. <strong>Signing</strong> lets them check who signed it and whether the signed content has changed. Either format can be protected.</p>
+  <div class="transfer-slip">
+    <div><small>From</small><strong>Bob · Dubai</strong></div>
+    <div><label for="rent">Rent in USD</label><select id="rent"><option value="40000">$400.00</option><option value="125000">$1,250.00</option><option value="42575">$425.75</option></select></div>
+    <div><small>To</small><strong>Sweety · Bengaluru</strong></div>
   </div>
-  <p>These excerpts show the amount mapping only. Translation changes the representation. It tells us nothing about who authorized the payment.</p>
-  <div class="row"><a class="primary" href="#sandbox/payment">Next · Sign this payment →</a><a class="pill" href="https://iso20022academy.in/playground/">Try the Academy translator ↗</a></div>
+  <p class="fine">Fictional example · Both accounts use US dollars. We leave out fees and currency conversion. No money moves in this simulation.</p>
+
+  <article class="panel">
+    <div class="eyebrow">Try it · Bank A</div>
+    <h3>Can you find the amount?</h3>
+    <p>Field 32A packs the settlement date, currency and amount into one line. Pick a piece to see where it goes in XML. Try changing the rent above.</p>
+    <div class="row" id="parts"><button>Value date</button><button>Currency</button><button>Amount</button></div>
+    <div class="wire-grid">
+      <div><small>Before · MT103</small><pre id="mt"></pre></div>
+      <div><small>After · pacs.008</small><pre id="mx"></pre></div>
+    </div>
+    <p id="mapping" aria-live="polite"></p>
+    <label class="scenario"><input type="checkbox" id="mistake"> Simulate a decimal error during translation</label>
+    <output class="verdict" id="reconcile" aria-live="polite"></output>
+    <p class="fine">These excerpts show the settlement fields only. In practice, the bank also maps names, references and other required details. A mismatch should stop the payment.</p>
+  </article>
+  <h3>What if a bank signed the wrong amount?</h3>
+  <p>Leave the error on to see how a signature can pass on a bad translation. The next step deliberately lets that example through for teaching.</p>
+  <div class="row"><a class="primary" href="#sandbox/payment">Next · Sign and verify →</a><a class="pill" href="https://iso20022academy.in/playground/">Open Academy translator ↗</a></div>
 </section>
-<section class="block" id="inspector">
-  <a class="back" href="#workshop">← Workshop</a>
-  <h2>Same message, different signature</h2>
-  <p>A bank signs a message with a private key. The receiver uses a trusted public key to check the signature and detect changes to the signed data. Both classical and post-quantum signatures do this job.</p>
-  <a class="back" href="#translation">How does translation differ? →</a>
+<section class="block payment-lab" id="inspector">
+  <div class="bench-nav"><a class="back" href="#translation">← Translate a payment</a><span>02 / 02 · Signatures</span></div>
+  <h2>What changes in the Quantum Era?</h2>
+  <p>The payment still travels as XML. What changes here is <strong>how the bank signs it</strong>. The sending bank uses a private key to create a digital signature. The receiving bank uses a trusted public key to check that signature against the message it received.</p>
+  <p>Classical signatures such as ECDSA are widely used today. A powerful enough future quantum computer could undermine trust in those signatures. <strong>ML-DSA</strong> is a newer signature standard designed to resist that threat. Both methods run on ordinary computers. The bank can keep the same payment fields.</p>
   <article id="sandbox" class="panel">
-    <h3>Compare signature sizes</h3>
-    <p>Try Classical, then Post-quantum. Watch the highlighted signature grow. The business data below stays fixed. Encryption is a separate step that keeps the contents private.</p>
+    <div class="eyebrow">Try it · Bank B</div>
+    <h3>Would you accept this message?</h3>
+    <p id="payment-story"></p>
     <label>Message <select id="message"><option value="pacs.008">pacs.008 · Customer transfer</option><option value="pacs.009">pacs.009 · Interbank transfer</option><option value="camt.053">camt.053 · Account statement</option></select></label>
     <div class="row" id="eras"><button>Classical</button><button>Transition</button><button>Post-quantum</button></div>
-    <label id="legacy">Classical baseline <select id="baseline"><option>ECDSA P-256</option><option>RSA-2048</option></select></label>
     <p id="explain" aria-live="polite"></p>
-    <div class="split"><div><strong id="scheme"></strong><pre tabindex="0" id="xml"></pre></div>
-    <div id="metrics" aria-live="polite"></div></div>
-    <p>Illustrative XML excerpts and dummy Base64 only. Size counts UTF-8 bytes shown. Verification times are fictional. No encryption, signing or settlement occurs.</p>
+    <div class="wire-grid" id="trail">
+      <div><small id="original-label">Bob requested</small><strong id="requested"></strong></div>
+      <div><small>Bank A signed</small><strong id="signed"></strong></div>
+      <div><small>Bank B received</small><strong id="received"></strong></div>
+    </div>
+    <label class="scenario"><input type="checkbox" id="before-sign"> Simulate a wrong amount before signing</label>
+    <label class="scenario"><input type="checkbox" id="after-sign"> Add $50 to the message after signing</label>
+    <div class="row"><button class="primary" id="verify">Run both checks</button><button id="clean">Reset amounts</button></div>
+    <div id="decision" class="verdict" aria-live="polite"></div>
+    <p>Try the same change with Classical and Post-quantum. Both should detect an edit after signing. A separate source record is how you check what was originally requested.</p>
+    <p class="fine">This model compares sample fields and assumes trusted keys and successful signing. It performs no real cryptographic operations. Encryption, which keeps the contents private, is a separate job.</p>
+    <details id="engineering">
+      <summary>Inspect the XML, signature sizes and queue limit</summary>
+      <label id="legacy">Classical baseline <select id="baseline"><option>ECDSA P-256</option><option>RSA-2048</option></select></label>
+      <div class="split"><div><strong id="scheme"></strong><pre tabindex="0" id="xml"></pre></div>
+      <div id="metrics" aria-live="polite"></div></div>
+      <p class="fine">Illustrative XML and placeholder signatures. Base64 turns binary data into text. The size counts the displayed XML in UTF-8. The 4 KiB queue and verification times are examples, independent of the two checks above.</p>
+    </details>
     <a id="master" href="https://iso20022academy.in/"></a>
   </article>
+  <h3>One last call from Sweety</h3>
+  <p>“The signature passed. Does that mean the rent is in my account?”</p>
+  <details><summary>Think it through, then check your answer</summary><p>No. The signature check concerns the message. The bank still needs to check authorization, account details and possible duplicates. Sweety needs confirmation that her bank credited the account.</p></details>
+  <div class="row"><a class="primary" href="#note/30">Try a payment retry →</a><a class="pill" href="#workshop">Back to Workshop</a></div>
 </section>
-
 <section class="block" id="observatory" aria-labelledby="lab-heading">
   <div class="eyebrow">Quantum computing and beyond</div>
   <h2 id="lab-heading">The <em>Observatory<span>.</span></em></h2>
@@ -189,6 +227,7 @@
 <script src="content/notebook/pqc.js"></script>
 <script src="content/notebook/payments.js"></script>
 <script src="content/jokes.js"></script>
+<script src="assets/js/workshop.js"></script>
 <script src="assets/js/labs.js"></script>
 <footer>© Revanth Sai Rayapati <a href="#home">Back to top ↑</a></footer>
 <script src="assets/js/navigation.js"></script>
