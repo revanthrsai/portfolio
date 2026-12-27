@@ -1,60 +1,83 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark-matter">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#030809">
+<meta name="theme-color" content="#000000">
 <title>Revanth Sai Rayapati — The Quantum Particle</title>
-<meta name="description" content="Software engineer Revanth Sai Rayapati builds backend systems and interactive tools for payments. Explore my journey, engineering notebook and ISO 20022 Academy.">
+<meta name="description" content="Revanth Sai Rayapati’s engineering hub. Explore my work in payments, study notes, projects and quantum computing experiments.">
 <link rel="icon" href="mark.svg">
 <link rel="stylesheet" href="style.css">
+<script>
+  // Resolve the saved palette before the first frame, including the opening line.
+  try {
+    if (localStorage.getItem('tqp-theme') === 'photon') {
+      document.documentElement.dataset.theme = 'photon';
+      document.querySelector('meta[name="theme-color"]').content = '#f7faf9';
+    }
+  } catch { /* Private browsing can restrict storage. */ }
+  if (!location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.documentElement.classList.add('arriving');
+  }
+</script>
+</head>
 <body>
-<svg aria-hidden="true" style="position:absolute;width:0;height:0"><defs>
-<symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12H20M13 5l7 7-7 7"/></symbol>
-<symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+<svg aria-hidden="true" class="symbols"><defs>
+  <symbol id="out" viewBox="0 0 24 24"><path d="M4 20 20 4M5 4h15v15"/></symbol>
 </defs></svg>
 <header>
-<nav aria-label="Main"><a href="#particle" aria-current="location">The Particle</a><a href="#notebook">The Notebook</a><a href="#workshop">The Workshop</a></nav>
-<a class="contact" href="https://www.linkedin.com/in/revanth-sai-2002/" target="_blank" rel="noopener noreferrer">Get in touch <svg><use href="#out"/></svg></a>
-<button class="menu circle" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></svg></button>
+  <div class="mast">
+    <a class="wordmark" href="#home">The Quantum Particle</a>
+    <nav aria-label="Explore my engineering hub">
+      <a href="#about"><span>The&nbsp;</span>Particle</a>
+      <a href="#notebook"><span>The&nbsp;</span>Notebook</a>
+      <a href="#workshop"><span>The&nbsp;</span>Workshop</a>
+      <a href="#observatory"><span>The&nbsp;</span>Observatory</a>
+    </nav>
+    <button id="theme-toggle" type="button" hidden aria-label="Switch to Photon (light mode)">
+      <svg class="sun" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="4.4"/>
+        <path d="M12 1.5V4m0 16v2.5M1.5 12H4m16 0h2.5M4.6 4.6l1.75 1.75m11.3 11.3 1.75 1.75m0-14.8-1.75 1.75m-11.3 11.3L4.6 19.4"/>
+      </svg>
+      <svg class="moon" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M20.9 14A9.3 9.3 0 0 1 10 3.1 9.1 9.1 0 1 0 20.9 14Z"/>
+        <path d="M17 3v5m-2.5-2.5h5"/>
+      </svg>
+    </button>
+    <a class="social" target="_blank" rel="noopener noreferrer" aria-label="GitHub" href="https://github.com/revanthrsai"><svg viewBox="0 0 24 24" class="solid"><path d="M12 1a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.24.77-.54v-2.1c-3.14.68-3.8-1.33-3.8-1.33-.52-1.3-1.26-1.65-1.26-1.65-1.02-.7.08-.69.08-.69 1.14.08 1.74 1.17 1.74 1.17 1.01 1.73 2.65 1.23 3.3.94.1-.73.4-1.23.72-1.51-2.51-.29-5.15-1.26-5.15-5.6 0-1.24.44-2.25 1.17-3.05-.11-.29-.5-1.44.11-3 0 0 .96-.31 3.1 1.16a10.9 10.9 0 0 1 5.64 0c2.14-1.47 3.1-1.16 3.1-1.16.61 1.56.22 2.71.11 3 .72.8 1.16 1.81 1.16 3.05 0 4.35-2.65 5.31-5.17 5.59.41.35.77 1.04.77 2.1v3.08c0 .3.2.65.78.54A11.25 11.25 0 0 0 12 1Z"/></svg></a>
+    <a class="social" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" href="https://www.linkedin.com/in/revanth-sai-2002/"><svg class="solid" viewBox="0 0 24 24"><path d="M3 2h18q1 0 1 1v18q0 1-1 1H3q-1 0-1-1V3q0-1 1-1m2 7v10h3V9zm1.5-5a1.8 1.8 0 1 0 .001 3.6A1.8 1.8 0 0 0 6.5 4M10 9v10h3v-5c0-3.4 3.6-3.6 3.6-.2V19h3v-6c0-5-4.8-5.1-6.6-3V9z" fill-rule="evenodd"/></svg></a>
+    <a class="contact" href="https://www.linkedin.com/in/revanth-sai-2002/" target="_blank" rel="noopener noreferrer">Get in touch <svg><use href="#out"/></svg></a>
+  </div>
 </header>
 <main>
-<section id="particle" aria-labelledby="name">
-<div id="home">
-<canvas id="sky" aria-hidden="true"></canvas>
+<section id="home" aria-labelledby="name">
+  <div class="hero">
+    <div class="field" aria-hidden="true">
+      <canvas id="sky"></canvas>
+    </div>
+    <div class="identity">
+      <h1 id="name">Revanth Sai<br>Rayapati<span>.</span></h1>
+      <p>One particle. <span>A lifetime of curiosity.</span></p>
+    </div>
+    <div class="orbit" aria-hidden="true"></div>
+    <span id="label" aria-hidden="true">Singularity</span>
+    <i id="spark" aria-hidden="true"></i>
+  </div>
+</section>
 
-<div class="identity">
-<h1 id="name">Revanth Sai<br>Rayapati<span>.</span></h1>
-<p>One quantum particle. One life. Infinite paths.</p>
-<div class="actions">
-<a class="primary" href="#about">About me <svg class="down"><use href="#arrow"/></svg></a>
-<a class="circle" aria-label="GitHub" href="https://github.com/revanthrsai"><svg viewBox="0 0 24 24" class="solid"><path d="M12 1a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.24.77-.54v-2.1c-3.14.68-3.8-1.33-3.8-1.33-.52-1.3-1.26-1.65-1.26-1.65-1.02-.7.08-.69.08-.69 1.14.08 1.74 1.17 1.74 1.17 1.01 1.73 2.65 1.23 3.3.94.1-.73.4-1.23.72-1.51-2.51-.29-5.15-1.26-5.15-5.6 0-1.24.44-2.25 1.17-3.05-.11-.29-.5-1.44.11-3 0 0 .96-.31 3.1 1.16a10.9 10.9 0 0 1 5.64 0c2.14-1.47 3.1-1.16 3.1-1.16.61 1.56.22 2.71.11 3 .72.8 1.16 1.81 1.16 3.05 0 4.35-2.65 5.31-5.17 5.59.41.35.77 1.04.77 2.1v3.08c0 .3.2.65.78.54A11.25 11.25 0 0 0 12 1Z"/></svg></a>
-<a class="circle" aria-label="LinkedIn" href="https://www.linkedin.com/in/revanth-sai-2002/"><svg class="solid" viewBox="0 0 24 24"><path d="M3 2h18q1 0 1 1v18q0 1-1 1H3q-1 0-1-1V3q0-1 1-1m2 7v10h3V9zm1.5-5a1.8 1.8 0 1 0 .001 3.6A1.8 1.8 0 0 0 6.5 4M10 9v10h3v-5c0-3.4 3.6-3.6 3.6-.2V19h3v-6c0-5-4.8-5.1-6.6-3V9z" fill-rule="evenodd"/></svg></a>
-</div></div>
-<div class="bottom">
-<div class="scene"><span id="label" aria-live="polite">Singularity</span><button id="prev" class="circle" aria-label="Previous particle scene"><svg style="transform:rotate(180deg)"><use href="#arrow"/></svg></button><button id="next" class="circle" aria-label="Next particle scene"><svg><use href="#arrow"/></svg></button></div>
-</div>
-</div>
+<section id="particle" aria-labelledby="bio-heading">
 <div class="block bio" id="about" aria-labelledby="bio-heading">
-  <div class="eyebrow">About me</div>
-  <h2 id="bio-heading">Behind the particle<span>.</span></h2>
-  <p>I’m Revanth Sai Rayapati, a software engineer at Volante Technologies. I work on what happens between tapping Send and seeing the money arrive in another account.</p>
-  <p>Two banks can describe the same payment in different ways. My job is to make sure the details survive the translation. I built ISO 20022 Academy to help other engineers see how that works, one message at a time.</p>
-</div>
-<div class="block" id="work" aria-labelledby="career-heading">
-  <div class="eyebrow">Experience &amp; education</div>
-  <h2 id="career-heading">My journey<span>.</span></h2>
-  <ol class="timeline">
-    <li>
-      <div class="role"><h3>Volante Technologies</h3><span><time datetime="2024-06">Jun 2024</time> – Present</span></div>
-      <h4>Software Engineer</h4>
-      <p>I build adapters that translate banks’ payment formats into ISO 20022 messages. For domestic and cross-border payment batches, I implement validation rules and trace formatting errors that can hold up transfers.</p>
-      <p>I also write scripts to generate message reports and automate routine server and queue operations.</p>
-    </li>
-    <li>
-      <div class="role"><h3>SRM University-AP</h3><span>Class of <time datetime="2024">2024</time></span></div>
-      <h4>B.Tech in Electrical and Electronics Engineering</h4>
-    </li>
-  </ol>
+  <div class="bio-copy">
+    <div class="eyebrow">About me</div>
+    <h2 id="bio-heading">Behind the particle<span>.</span></h2>
+    <p class="lead">Superposition is fascinating until it’s your bank balance.</p>
+    <p>I’m Revanth Sai Rayapati, a software engineer at Volante Technologies. When you tap Send, two banks may describe the same payment in different ways. I build the software that translates between their formats so they agree on who’s paying whom, how much, and why.</p>
+    <p>Here on The Quantum Particle, I get to be in two states at once. As a student, I annotate payment messages field by field. As a teacher, I turn those notes into lessons for ISO 20022 Academy.</p>
+  </div>
+  <div class="states" aria-hidden="true" hidden>
+    <canvas id="states" width="500" height="460"></canvas>
+    <span class="state-name">Student</span>
+  </div>
 </div>
 </section>
 <section class="block" id="notebook" aria-labelledby="notes-title">
@@ -90,53 +113,28 @@
     </div>
   </article>
 </section>
+
+<section class="block" id="observatory" aria-labelledby="lab-heading">
+  <div class="eyebrow">Quantum computing and beyond</div>
+  <h2 id="lab-heading">The Observatory<span>.</span></h2>
+  <article class="experiment">
+    <div>
+      <h3>One qubit, two outcomes</h3>
+      <p>What does a 50–50 chance look like after 100 measurements? Pick a probability, then try a batch of simulated qubits, each prepared the same way.</p>
+      <label for="chance">Chance of measuring 1 <output id="percent" for="chance">50%</output></label>
+      <input type="range" id="chance" min="0" max="100" value="50">
+      <button class="primary" type="button" id="measure">Simulate 100 measurements</button>
+    </div>
+    <figure>
+      <div id="readings" aria-hidden="true"></div>
+      <figcaption id="result" aria-live="polite"></figcaption>
+    </figure>
+  </article>
+</section>
 </main>
-<footer>© Revanth Sai Rayapati<a href="#particle">Back to top ↑</a></footer>
-<script>
-// Keep deep links usable without adding section fragments to browser history.
-(() => {
-  const sections = [...document.querySelectorAll('main > section[id]')];
-  const navLinks = document.querySelectorAll('nav a');
-  function highlight() {
-    const bottom = window.scrollY + innerHeight >= document.documentElement.scrollHeight - 3;
-    const active = bottom ? sections[2] : sections.filter(s => s.getBoundingClientRect().top <= innerHeight * .32).pop() || sections[0];
-    for (const link of navLinks) {
-      if (link.hash === '#' + active.id) link.setAttribute('aria-current','location');
-      else link.removeAttribute('aria-current');
-    }
-  }
-  function visit(hash, instant) {
-    const legacy = {'#home':'#particle','#project':'#workshop','#journey':'#work','#contact':'#particle'};
-    const target = legacy[hash] || hash;
-    const section = [...sections,document.querySelector('#about'),document.querySelector('#work')].find(s => '#' + s.id === target);
-    if (!section) return false;
-    if (location.hash) {
-      try {
-        history.replaceState(history.state, '', location.href.split('#')[0]);
-      } catch (error) {
-        // Some local-file viewers prohibit rewriting the URL. Keep scrolling usable.
-        if (location.protocol !== 'file:' || error.name !== 'SecurityError') throw error;
-      }
-    }
-    section.tabIndex = -1;
-    section.focus({preventScroll:true});
-    section.scrollIntoView({behavior:instant ? 'instant' : 'auto'});
-    return true;
-  }
-  document.querySelectorAll('a[href^="#"]').forEach(link => {
-    link.addEventListener('click', e => {
-      if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-      if (visit(link.hash,false)) e.preventDefault();
-    });
-  });
-  function readLink() {
-    if (location.hash) visit(location.hash,true);
-    highlight();
-  }
-  window.addEventListener('load',readLink);
-  window.addEventListener('hashchange',readLink);
-  window.addEventListener('scroll',highlight,{passive:true});
-  window.addEventListener('resize',highlight);
-})();
-</script>
-<script src="particles.js"></script></body></html>
+<footer>© Revanth Sai Rayapati <a href="#home">Back to top ↑</a></footer>
+<script src="navigation.js"></script>
+<script src="particles.js"></script>
+<script src="states.js"></script>
+</body>
+</html>
