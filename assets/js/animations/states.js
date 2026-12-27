@@ -288,8 +288,10 @@
     sway=.095*sin(t*.74);
     tilt=.052*cos(t*.52);
     for(let i=0;i<wave.length;i++)wave[i]=sin(t*1.67+i*.025);
-    const state=still ? 'Student · Teacher' : (teaching>=.5?'Teacher':'Student');
+    const state=teaching>=.5?'State 1':'State 0';
     if(caption.textContent!==state)caption.textContent=state;
+    const poseIndex=teaching>=.5?'1':'0';
+    if(stage.parentElement.dataset.pose!==poseIndex)stage.parentElement.dataset.pose=poseIndex;
     caption.style.opacity=String(1-change**4);
     ctx.clearRect(0,0,500,460);
     ctx.globalCompositeOperation=lightMode?'source-over':'lighter';

@@ -226,7 +226,7 @@
   const spark=$('#spark'), quote=$('.identity p');
   const revealed=[$('header'), $('h1'), $('.field'), label];
   let quoteX, quoteY, magnify, opening=root.classList.contains('arriving'), started, elapsed=0, prev=null;
-  let visible=true, raf=0;
+  let visible=!home.hidden, raf=0;
   const openingLength=2850;
 
   function resize() {
@@ -281,6 +281,7 @@
   }
 
   function paint(dt=0){
+    if (!w || !h) return;
     ctx.clearRect(0,0,w,h);
     ctx.save();
     ctx.globalCompositeOperation=photon?'source-over':'lighter';

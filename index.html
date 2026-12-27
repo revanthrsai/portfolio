@@ -1,22 +1,15 @@
 <!doctype html>
-<html lang="en" data-theme="dark-matter">
+<html lang="en" data-theme="photon">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#f7faf9">
 <title>Revanth Sai Rayapati — The Quantum Particle</title>
-<meta name="description" content="Revanth Sai Rayapati’s engineering hub. Explore my work in payments, study notes, projects and quantum computing experiments.">
-<link rel="icon" href="mark.svg">
-<link rel="stylesheet" href="style.css">
+<meta name="description" content="Revanth Sai Rayapati’s engineering hub. Explore ISO 20022 payments, post-quantum signatures and quantum key distribution through 30 field notes and interactive labs.">
+<link rel="icon" href="assets/images/mark.svg">
+<link rel="stylesheet" href="assets/css/style.css">
 <script>
-  // Resolve the saved palette before the first frame, including the opening line.
-  try {
-    if (localStorage.getItem('tqp-theme') === 'photon') {
-      document.documentElement.dataset.theme = 'photon';
-      document.querySelector('meta[name="theme-color"]').content = '#f7faf9';
-    }
-  } catch { /* Private browsing can restrict storage. */ }
-  if (!location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  if (!location.search && !location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     document.documentElement.classList.add('arriving');
   }
 </script>
@@ -33,17 +26,8 @@
       <a href="#notebook"><span>The&nbsp;</span>Notebook</a>
       <a href="#workshop"><span>The&nbsp;</span>Workshop</a>
       <a href="#observatory"><span>The&nbsp;</span>Observatory</a>
+      <a href="#humour"><span>The&nbsp;</span>Humour</a>
     </nav>
-    <button id="theme-toggle" type="button" hidden aria-label="Switch to Photon (light mode)">
-      <svg class="sun" viewBox="0 0 24 24" aria-hidden="true">
-        <circle cx="12" cy="12" r="4.4"/>
-        <path d="M12 1.5V4m0 16v2.5M1.5 12H4m16 0h2.5M4.6 4.6l1.75 1.75m11.3 11.3 1.75 1.75m0-14.8-1.75 1.75m-11.3 11.3L4.6 19.4"/>
-      </svg>
-      <svg class="moon" viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M20.9 14A9.3 9.3 0 0 1 10 3.1 9.1 9.1 0 1 0 20.9 14Z"/>
-        <path d="M17 3v5m-2.5-2.5h5"/>
-      </svg>
-    </button>
     <a class="social" target="_blank" rel="noopener noreferrer" aria-label="GitHub" href="https://github.com/revanthrsai"><svg viewBox="0 0 24 24" class="solid"><path d="M12 1a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.24.77-.54v-2.1c-3.14.68-3.8-1.33-3.8-1.33-.52-1.3-1.26-1.65-1.26-1.65-1.02-.7.08-.69.08-.69 1.14.08 1.74 1.17 1.74 1.17 1.01 1.73 2.65 1.23 3.3.94.1-.73.4-1.23.72-1.51-2.51-.29-5.15-1.26-5.15-5.6 0-1.24.44-2.25 1.17-3.05-.11-.29-.5-1.44.11-3 0 0 .96-.31 3.1 1.16a10.9 10.9 0 0 1 5.64 0c2.14-1.47 3.1-1.16 3.1-1.16.61 1.56.22 2.71.11 3 .72.8 1.16 1.81 1.16 3.05 0 4.35-2.65 5.31-5.17 5.59.41.35.77 1.04.77 2.1v3.08c0 .3.2.65.78.54A11.25 11.25 0 0 0 12 1Z"/></svg></a>
     <a class="social" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" href="https://www.linkedin.com/in/revanth-sai-2002/"><svg class="solid" viewBox="0 0 24 24"><path d="M3 2h18q1 0 1 1v18q0 1-1 1H3q-1 0-1-1V3q0-1 1-1m2 7v10h3V9zm1.5-5a1.8 1.8 0 1 0 .001 3.6A1.8 1.8 0 0 0 6.5 4M10 9v10h3v-5c0-3.4 3.6-3.6 3.6-.2V19h3v-6c0-5-4.8-5.1-6.6-3V9z" fill-rule="evenodd"/></svg></a>
     <a class="contact" href="https://www.linkedin.com/in/revanth-sai-2002/" target="_blank" rel="noopener noreferrer">Get in touch <svg><use href="#out"/></svg></a>
@@ -56,8 +40,8 @@
       <canvas id="sky"></canvas>
     </div>
     <div class="identity">
-      <h1 id="name">Revanth Sai<br>Rayapati<span>.</span></h1>
-      <p>One particle. <span>A lifetime of curiosity.</span></p>
+      <h1 id="name">Revanth Sai<br><em>Rayapati<span>.</span></em></h1>
+      <p>One particle in the quantum universe<span>—building bridges between global finance and post-quantum security.</span></p>
     </div>
     <div class="orbit" aria-hidden="true"></div>
     <span id="label" aria-hidden="true">Singularity</span>
@@ -66,60 +50,99 @@
 </section>
 
 <section id="particle" aria-labelledby="bio-heading">
-<div class="block bio" id="about" aria-labelledby="bio-heading">
+<div class="block bio" id="about" data-pose="0" aria-labelledby="bio-heading">
   <div class="bio-copy">
     <div class="eyebrow">About me</div>
-    <h2 id="bio-heading">Behind the particle<span>.</span></h2>
+    <h2 id="bio-heading">Behind the <em>particle<span>.</span></em></h2>
     <p class="lead">Superposition is fascinating until it’s your bank balance.</p>
-    <p>I’m Revanth Sai Rayapati, a software engineer at Volante Technologies. When you tap Send, two banks may describe the same payment in different ways. I build the software that translates between their formats so they agree on who’s paying whom, how much, and why.</p>
-    <p>Here on The Quantum Particle, I get to be in two states at once. As a student, I annotate payment messages field by field. As a teacher, I turn those notes into lessons for ISO 20022 Academy.</p>
+    <p>I’m Revanth Sai Rayapati, a payments backend engineer. In the vast universe of technology and finance, I see myself as a single quantum particle — small on its own, yet endlessly curious, moving between worlds and interacting with systems far larger than itself.</p>
+    <div class="poses"><p><b>State 0</b><br>I study ISO 20022 field by field, alongside post-quantum cryptography (PQC) and quantum key distribution (QKD).</p>
+    <p><b>State 1</b><br>I turn my field notes into ISO 20022 Academy and experiments you can run right here.</p></div>
   </div>
   <div class="states" aria-hidden="true" hidden>
     <canvas id="states" width="500" height="460"></canvas>
-    <span class="state-name">Student</span>
+    <span class="state-name">State 0</span>
   </div>
 </div>
 </section>
 <section class="block" id="notebook" aria-labelledby="notes-title">
   <div class="eyebrow">Study notes</div>
-  <h2 id="notes-title">The Notebook<span>.</span></h2>
-  <div class="modules">
-    <a class="module" href="https://re1th-notebook.fabulouschest4.chatgpt.site/#oop" target="_blank" rel="noopener noreferrer">
-      <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 12v9M10 33V21h28v12M24 21v12"/><circle cx="24" cy="8" r="4"/><circle cx="10" cy="37" r="4"/><circle cx="24" cy="37" r="4"/><circle cx="38" cy="37" r="4"/></svg>
-      <h3>Data Structures &amp; Algorithms</h3>
-      <div>Open DSA notes <svg><use href="#out"/></svg></div>
-      <small>Sign-in required</small>
-    </a>
-    <div class="module">
-      <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M13 36a9 9 0 0 1-1-18 13 13 0 0 1 25 2 8 8 0 0 1-1 16Z"/></svg>
-      <h3>AWS</h3><div>Coming soon</div>
-    </div>
-    <div class="module">
-      <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 18h12v12H4zM30 5h14v12H30zM30 31h14v12H30zM16 24h7V11h7M23 24v13h7"/></svg>
-      <h3>System Design</h3><div>Coming soon</div>
-    </div>
+  <div class="notebook-head">
+    <h2 id="notes-title">The Notebook<span>.</span></h2>
+    <a href="#learning" class="primary">Learning →</a>
   </div>
+  <p>Explore quantum cryptography in finance. Pick a term to see what it means.</p>
+  <div id="wall"></div>
+  <div class="row"><button id="motion">Pause motion</button><output id="definition" aria-live="polite"></output></div>
+</section>
+<section id="learning" class="block">
+  <a class="back" href="#notebook">← The Notebook</a>
+  <h2>Quantum cryptography in finance</h2>
+  <div class="study-start"><div><label for="progress" id="count"></label><progress id="progress" max="30"></progress></div></div>
+  <div id="catalog"></div>
+</section>
+<section id="study" class="block">
+  <a class="back" href="#learning/return">← All field notes</a>
+  <article id="note"></article>
 </section>
 <section class="block" id="workshop" aria-labelledby="workshop-title">
   <div class="eyebrow">Projects</div>
-  <h2 id="workshop-title">The Workshop<span>.</span></h2>
+  <h2 id="workshop-title">The <em>Workshop<span>.</span></em></h2>
   <article class="academy">
     <div class="plate" aria-hidden="true"><canvas></canvas><strong>ISO 20022<br>Academy</strong></div>
     <div>
       <div class="status">Live project · Founder</div>
       <h3 id="project-heading">ISO 20022 Academy<span>.</span></h3>
       <p>What started as my study notes is now an interactive guide to financial messaging. Explore a sample payment, look up individual fields, or translate between SWIFT MT and ISO 20022 messages.</p>
-      <a class="primary" href="https://iso20022academy.in/" target="_blank" rel="noopener noreferrer">Visit Academy <svg><use href="#out"/></svg></a>
+      <div class="row"><a class="primary" href="https://iso20022academy.in/" target="_blank" rel="noopener noreferrer">Visit Academy ↗</a><a class="primary" href="#sandbox">Quantum Era →</a></div>
     </div>
+  </article>
+</section>
+<section id="translation" class="block">
+  <a class="back" href="#workshop">← Workshop</a>
+  <h2>One payment, two formats</h2>
+  <p>A customer sends USD 1,250. The sending bank writes the amount in SWIFT MT103. The receiving system expects ISO 20022 XML. A translator maps the same information into the fields that system understands.</p>
+  <div class="cards pair">
+    <div class="lesson"><small>Before · MT103</small><h3>Field 32A</h3><code>:32A:261228<mark>USD1250,00</mark></code><p>The date, currency and amount share one line. The comma separates dollars from cents.</p></div>
+    <div class="lesson"><small>After · pacs.008</small><h3>Settlement amount</h3><code>&lt;IntrBkSttlmAmt Ccy="<mark>USD</mark>"&gt;<mark>1250.00</mark>&lt;/IntrBkSttlmAmt&gt;</code><p>The currency is an attribute. The amount uses a decimal point. The settlement date goes in a separate field.</p></div>
+  </div>
+  <p>These excerpts show the amount mapping only. Translation changes the representation. It tells us nothing about who authorized the payment.</p>
+  <div class="row"><a class="primary" href="#sandbox/payment">Next · Sign this payment →</a><a class="pill" href="https://iso20022academy.in/playground/">Try the Academy translator ↗</a></div>
+</section>
+<section class="block" id="inspector">
+  <a class="back" href="#workshop">← Workshop</a>
+  <h2>Same message, different signature</h2>
+  <p>A bank signs a message with a private key. The receiver uses a trusted public key to check the signature and detect changes to the signed data. Both classical and post-quantum signatures do this job.</p>
+  <a class="back" href="#translation">How does translation differ? →</a>
+  <article id="sandbox" class="panel">
+    <h3>Compare signature sizes</h3>
+    <p>Try Classical, then Post-quantum. Watch the highlighted signature grow. The business data below stays fixed. Encryption is a separate step that keeps the contents private.</p>
+    <label>Message <select id="message"><option value="pacs.008">pacs.008 · Customer transfer</option><option value="pacs.009">pacs.009 · Interbank transfer</option><option value="camt.053">camt.053 · Account statement</option></select></label>
+    <div class="row" id="eras"><button>Classical</button><button>Transition</button><button>Post-quantum</button></div>
+    <label id="legacy">Classical baseline <select id="baseline"><option>ECDSA P-256</option><option>RSA-2048</option></select></label>
+    <p id="explain" aria-live="polite"></p>
+    <div class="split"><div><strong id="scheme"></strong><pre tabindex="0" id="xml"></pre></div>
+    <div id="metrics" aria-live="polite"></div></div>
+    <p>Illustrative XML excerpts and dummy Base64 only. Size counts UTF-8 bytes shown. Verification times are fictional. No encryption, signing or settlement occurs.</p>
+    <a id="master" href="https://iso20022academy.in/"></a>
   </article>
 </section>
 
 <section class="block" id="observatory" aria-labelledby="lab-heading">
   <div class="eyebrow">Quantum computing and beyond</div>
-  <h2 id="lab-heading">The Observatory<span>.</span></h2>
-  <article class="experiment">
+  <h2 id="lab-heading">The <em>Observatory<span>.</span></em></h2>
+  <p>Choose an instrument. Each experiment opens in its own view.</p>
+  <div class="cards">
+    <a class="lesson" href="#qubit"><small>01 · Probability</small><h3>Measure a qubit</h3><p>Prepare 100 qubits with the same odds. How close will the count come to your prediction?</p><b>Run measurements →</b></a>
+    <a class="lesson" href="#fiber"><small>02 · BB84</small><h3>Watch a fiber link</h3><p>Compare two banks’ readings before and after a simulated eavesdropper joins the channel.</p><b>Send photons →</b></a>
+    <a class="lesson" href="#vault"><small>03 · Migration</small><h3>Inside the bank vault</h3><p>Move from legacy key transport to ML-KEM and see what changes for the bank.</p><b>Explore key exchange →</b></a>
+  </div>
+</section>
+<section class="block" id="instrument">
+  <a class="back" href="#observatory">← All instruments</a>
+  <article class="experiment" id="qubit">
     <div>
-      <h3>One qubit, two outcomes</h3>
+      <div class="status">Instrument 01</div><h3>One qubit, two outcomes</h3>
       <p>What does a 50–50 chance look like after 100 measurements? Pick a probability, then try a batch of simulated qubits, each prepared the same way.</p>
       <label for="chance">Chance of measuring 1 <output id="percent" for="chance">50%</output></label>
       <input type="range" id="chance" min="0" max="100" value="50">
@@ -130,11 +153,46 @@
       <figcaption id="result" aria-live="polite"></figcaption>
     </figure>
   </article>
+  <article id="fiber" class="panel">
+    <div class="status">Instrument 02 · BB84</div>
+    <h3>Interbank QKD fiber channel</h3>
+    <p>Compare a sample of 400 sifted bits. Watch the simulated error rate change when Eve joins the channel.</p>
+    <div class="route">Bank A <div id="beam" aria-hidden="true"></div> Bank B</div>
+    <div class="row"><button class="primary" id="send">Send polarized photons</button><label><input type="checkbox" id="eve"> Inject eavesdropper (Eve)</label></div>
+    <progress id="rate" max="100" value="0" aria-label="Quantum bit error rate"></progress>
+    <output id="alert" aria-live="polite">Channel idle</output>
+    <p>This model pauses the transfer above 11% QBER. Noise can also cause errors. A real QKD system needs authenticated communication and its own security analysis.</p>
+  </article>
+  <article id="vault" class="panel split">
+    <div><div class="status">Instrument 03 · Q-Day readiness</div>
+    <h3>Inside the bank vault</h3><p>Move from a legacy RSA key transport example to post-quantum key establishment.</p>
+    <label for="rail">RSA-2048 ↔ ML-KEM-768</label>
+    <input type="range" min="0" max="1" value="0" id="rail">
+    <p id="plan" aria-live="polite"></p></div><div class="scene" aria-hidden="true"><div id="model"></div></div>
+  </article>
+</section>
+<section id="humour" class="block">
+  <div class="eyebrow">Schrödinger’s joke box</div>
+  <h2>The Quantum <em>Humour<span>.</span></em></h2>
+  <p>Warning — Observing these jokes may collapse their comedic value.</p>
+  <div class="panel"><div id="wave" aria-hidden="true"></div><div id="joke" aria-live="polite">Joke #04 is in superposition · 50% hilarious | 50% terrible</div>
+    <div class="row"><button id="observe" class="primary">⚡ Observe Joke</button><button id="copy" hidden>Copy Punchline</button></div>
+  </div>
 </section>
 </main>
+<script src="content/notebook/bits.js"></script>
+<script src="content/notebook/notes.js"></script>
+<script src="assets/js/course.js"></script>
+<script src="content/notebook/foundation.js"></script>
+<script src="content/notebook/migration.js"></script>
+<script src="content/notebook/qkd.js"></script>
+<script src="content/notebook/pqc.js"></script>
+<script src="content/notebook/payments.js"></script>
+<script src="content/jokes.js"></script>
+<script src="assets/js/labs.js"></script>
 <footer>© Revanth Sai Rayapati <a href="#home">Back to top ↑</a></footer>
-<script src="navigation.js"></script>
-<script src="particles.js"></script>
-<script src="states.js"></script>
+<script src="assets/js/navigation.js"></script>
+<script src="assets/js/animations/particles.js"></script>
+<script src="assets/js/animations/states.js"></script>
 </body>
 </html>
