@@ -136,7 +136,9 @@ function resize(){
  build();paint()
 }
 function paint(dt=0){
- ctx.clearRect(0,0,w,h);ctx.save();ctx.globalCompositeOperation='lighter';ctx.drawImage(stars.canvas,0,0,w,h);
+ ctx.clearRect(0,0,w,h);ctx.save();ctx.globalCompositeOperation='lighter';
+ ctx.drawImage(stars.canvas,0,0,w,h);
+ ctx.globalAlpha=1;
  ctx.translate(cx+offset[0],cy+offset[1]);ctx.scale(r/200,r/200);
  let [bright,mid,cold]=palettes[scene],burst=pulse<2?sin(pulse*1.57)*(2-pulse):0;
  function draw(field,g,size,angle,amount){
@@ -159,7 +161,7 @@ function paint(dt=0){
    dot(ctx,X,Y,1+i%4*.34,.42+.37*sin(time*2+i),bright);
    if(i%21===0)light(ctx,X,Y,7,mid,.34)
  }
- let core=1+.09*sin(time*1.7)+burst;
+ const core=1+.09*sin(time*1.7)+burst;
  light(ctx,0,0,66*core,mid,.42);light(ctx,0,0,24*core,bright,.8);light(ctx,0,0,10*core,'#ffffff',1);
  ctx.scale(1,.024);light(ctx,0,0,155*core,bright,.56);ctx.restore()
 }
@@ -171,10 +173,10 @@ function tick(now){
 }
 function run(){if(!raf&&!paused&&visible)raf=requestAnimationFrame(tick)}
 function motion(stop){
- paused=stop;pointer.active=false;let el=$('#pause');el.classList.toggle('stop',stop);el.querySelector('b').textContent=stop?'Play motion':'Pause motion';el.setAttribute('aria-label',stop?'Play animation':'Pause animation');run()
+ paused=stop;pointer.active=false;run()
 }
-$('#pause').onclick=()=>motion(!paused);reduce.onchange=()=>motion(reduce.matches);
-function change(step){scene=(scene+step+3)%3;$('#label').textContent='0'+(scene+1)+' / '+['Singularity','Spiral','Trefoil'][scene];pulse=paused?3:0;build();paint()}
+reduce.onchange=()=>motion(reduce.matches);
+function change(step){scene=(scene+step+3)%3;$('#label').textContent=['Singularity','Spiral','Trefoil'][scene];pulse=paused?3:0;build();paint()}
 $('#prev').onclick=()=>change(-1);$('#next').onclick=()=>change(1);
 function point(e){
  if(paused || e.target.closest('header, .bottom, a, button')){pointer.active=false;return}
