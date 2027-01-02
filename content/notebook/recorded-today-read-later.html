@@ -6,6 +6,16 @@
 <meta name="theme-color" content="#131314">
 <title>Recorded today, read later · The Quantum Particle</title>
 <meta name="description" content="Which part of a payment would still be worth reading years from now?">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="The Quantum Particle">
+<meta property="og:title" content="Recorded today, read later · The Quantum Particle">
+<meta property="og:description" content="Which part of a payment would still be worth reading years from now?">
+<meta property="og:url" content="https://thequantumparticle.com/content/notebook/recorded-today-read-later.html">
+<meta property="og:image" content="https://thequantumparticle.com/assets/images/share-clock-3.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Recorded today, read later · The Quantum Particle">
 <link rel="icon" href="../../assets/images/mark.svg">
 <link rel="stylesheet" href="../../assets/css/style.css">
 <link rel="stylesheet" href="../../assets/css/clock.css">
@@ -40,7 +50,7 @@
     <p>Consider a bank financing a shipment. The importer uploads a supplier invoice to support a request for financing. A trade finance team reviews the document. Once the request is approved, the bank sends a payment instruction to the supplier’s bank.</p>
     <p>The supplier’s bank receives the payment details it needs. In this example, the original invoice stays with the financing bank. A team tracing only the outgoing payment would never see the document containing the commercial terms.</p>
     <section class="op"><small>MY ENGINEERING TAKE</small>
-    <p>I’d trace the invoice number in both systems. In the payment message it identifies a document. In the finance portal it may lead to the whole document. That one reference is a useful starting point for finding the boundary between the two.</p></section>
+    <p>I’d follow the invoice number through both systems. The payment may carry only the number, while the finance portal uses it to pull up the whole invoice. That’s where I’d start drawing the boundary.</p></section>
     <h2>Why would anyone save something they can’t read?</h2>
     <p>The idea behind <strong>harvest now, decrypt later</strong> is that the opportunity to collect information and the ability to read it can arrive years apart. An observer could keep encrypted traffic today in the hope that future capabilities will make the contents accessible while they still have value. The National Institute of Standards and Technology highlights the risk to long-lived secrets. <sup><a href="https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf">[1]</a></sup></p>
     <p>For the invoice, several conditions would have to line up. Someone would need access to the relevant traffic, enough information about how the connection was established, and a future capability that defeats the protection used on that connection. The document would also need to remain useful, and any separate protection around the file would still matter.</p>

@@ -6,6 +6,16 @@
 <meta name="theme-color" content="#131314">
 <title>You may already be late · The Quantum Particle</title>
 <meta name="description" content="How much time does a bank really have to protect its payroll files?">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="The Quantum Particle">
+<meta property="og:title" content="You may already be late · The Quantum Particle">
+<meta property="og:description" content="How much time does a bank really have to protect its payroll files?">
+<meta property="og:url" content="https://thequantumparticle.com/content/notebook/you-may-already-be-late.html">
+<meta property="og:image" content="https://thequantumparticle.com/assets/images/share-clock-2.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="You may already be late · The Quantum Particle">
 <link rel="icon" href="../../assets/images/mark.svg">
 <link rel="stylesheet" href="../../assets/css/style.css">
 <link rel="stylesheet" href="../../assets/css/clock.css">
@@ -66,7 +76,7 @@
     <p>Moving the projected threat further away makes the spreadsheet look better without changing what happens to a single salary file. Cutting the privacy requirement to fit the schedule needs a defensible reason from the data owner. Deleting the bank’s copy sooner cannot shorten the useful life of a copy held elsewhere.</p>
     <p>I’d first look at the rollout order. Perhaps a handful of employers can move their sensitive batches onto an approved protected route while the wider gateway replacement continues. That brings forward the last exposed transfer for those employers. The price is operating two routes and proving that retries cannot quietly send those files back down the old one.</p>
     <section class="op"><small>MY ENGINEERING TAKE</small>
-    <p>I’d put the retry queue on the migration plan. A payroll file submitted before cutover can leave after it. If a scheduled retry still points at the old endpoint, the last exposed file leaves later than the project plan says.</p></section>
+    <p>I’d check the retry queue. A payroll file submitted before cutover might be sent after it. If the retry still uses the old endpoint, our last exposed file goes out later than the plan says.</p></section>
     <section class="now">
     <h3>Do this now</h3>
     <ul>

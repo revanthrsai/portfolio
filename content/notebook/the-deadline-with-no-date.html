@@ -6,6 +6,16 @@
 <meta name="theme-color" content="#131314">
 <title>The deadline with no date · The Quantum Particle</title>
 <meta name="description" content="What should a bank do about Q-Day when nobody can put it on a calendar?">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="The Quantum Particle">
+<meta property="og:title" content="The deadline with no date · The Quantum Particle">
+<meta property="og:description" content="What should a bank do about Q-Day when nobody can put it on a calendar?">
+<meta property="og:url" content="https://thequantumparticle.com/content/notebook/the-deadline-with-no-date.html">
+<meta property="og:image" content="https://thequantumparticle.com/assets/images/share-clock-1.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The deadline with no date · The Quantum Particle">
 <link rel="icon" href="../../assets/images/mark.svg">
 <link rel="stylesheet" href="../../assets/css/style.css">
 <link rel="stylesheet" href="../../assets/css/clock.css">
@@ -44,7 +54,10 @@
     <p>A bank sends a payment instruction. The connection opens, the message passes validation, the receiving bank acknowledges it and the money moves. Every dashboard could stay green. A change in what someone else can compute needn’t generate a single error in your application.</p>
     <p>That’s why the word “capable” matters. The question is whether a machine can do a particular job against a particular cryptographic system in a useful amount of time. A laboratory milestone alone can’t tell you that. The National Institute of Standards and Technology (NIST) explains why the timing is uncertain. <sup><a href="https://www.nist.gov/cybersecurity-and-privacy/what-post-quantum-cryptography">[1]</a></sup></p>
     <h2 id="timelines">Which dates belong on the plan?</h2>
-    <p>On 27 October 2026, NIST published its <strong>final</strong> transition plan, NIST IR 8547, in its Interagency or Internal Report series. Its general transition plan calls for deprecating quantum-vulnerable public-key methods after 2030 and disallowing their use for new protection after 2035 under NIST standards. Deprecation means you should be moving away from a method even if its use is still allowed. Some United States federal systems have earlier deadlines. <sup><a href="https://csrc.nist.gov/pubs/ir/8547/final">[2]</a></sup> <sup><a href="https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf#page=20">[3]</a></sup></p>
+    <p>NIST published its transition plan in Interagency or Internal Report 8547. On 30 December 2026, NIST updated its transition timelines. Those dates supersede the report’s schedule. To find the date for a payment gateway, check the algorithm, the key size and what the gateway does with the key. <sup><a href="https://csrc.nist.gov/pubs/ir/8547/final">[2]</a></sup> <sup><a href="https://csrc.nist.gov/projects/crypto-transitions/timelines">[3]</a></sup></p>
+    <p><strong>Already deprecated.</strong> NIST recommends moving away from elliptic curves smaller than 384 bits, including P-256 and Ed25519. Deprecation means continued use carries risk that the bank needs to assess. Some methods are already disallowed, including finite-field Diffie–Hellman with Federal Information Processing Standard 186-type parameters.</p>
+    <p><strong>After 31 December 2027</strong>, those smaller curves can no longer be used under NIST standards to sign new instructions or establish new keys. A bank may still verify an old signature or recompute a key for data protected while the method was acceptable or deprecated. That distinction matters when the same gateway handles new payments and historical disputes.</p>
+    <p><strong>After 31 December 2028</strong>, NIST deprecates other affected methods, including Rivest–Shamir–Adleman (RSA) with keys of at least 2,048 bits and elliptic curves of 384 bits or more. <strong>After 31 December 2032</strong>, NIST plans to generally disallow quantum-vulnerable public-key methods for new protection. <sup><a href="https://csrc.nist.gov/projects/crypto-transitions/timelines">[3]</a></sup></p>
     <p>For a commercial bank in India, start with the Reserve Bank of India (RBI). Paragraph 140 of its 2026 commercial-bank cybersecurity directions requires strong cryptographic settings and internationally accepted, published standards that haven’t been deprecated or shown to be insecure or vulnerable. That provision doesn’t specify a single quantum cutover date. <sup><a href="https://rbi.org.in/notifications/reserve-bank-india-commercial-banks-cybersecurity-technology-risk-resilience-and-assurance-framework-directions-2026-updated-october-01-2026-13643">[4]</a></sup></p>
     <p>There’s a separate planning signal. The RBI released its Quantum Secure and Adaptive Financial Ecosystem (Q-SAFE) committee report for public feedback. Paragraph 4.3.51 proposes an accelerated path for banking and other covered sectors. Plan and classify risks by <strong>2027</strong>, move high-priority systems by <strong>2028</strong>, and work towards full post-quantum or appropriate hybrid adoption by <strong>2029</strong>. Post-quantum methods are designed to withstand attacks by quantum computers. A hybrid approach combines them with traditional protection. These are indicative committee milestones. Check current directions and scheme obligations for your institution before treating a date as binding. <sup><a href="https://www.rbi.org.in/SCRIPTs/BS_PressReleaseDisplay.aspx?prid=64154">[5]</a></sup> <sup><a href="https://rbi.org.in/Scripts/PublicationReportDetails.aspx?ID=1330&UrlPage=">[6]</a></sup></p>
     <figure id="viz1"><small>01 &nbsp; / &nbsp; INTERACTIVE GUIDE</small>
@@ -64,7 +77,7 @@
     <p>There’s useful evidence from payments infrastructure itself. In the second phase of Project Leap, the Bank for International Settlements and its partners tested post-quantum signatures on liquidity transfers, the movements of funds that help institutions meet payment obligations. The team had to change multiple components in an existing payment system. The tests succeeded, and processing took longer in that setup. <sup><a href="https://www.bis.org/project/leap">[7]</a></sup></p>
     <p>That finding is a reason to measure your own system. The experiment can’t tell your operations team how much slower your own gateway would be.</p>
     <section class="op"><small>MY ENGINEERING TAKE</small>
-    <p>I’d ask the partner to join the test before booking the change window. A gateway can advertise support for a new method while every live payment still uses the old one. The evidence I want is a connection record from both ends.</p></section>
+    <p>Before booking the change window, I’d test the connection with the partner. “We support the new method” isn’t enough. I’d want connection records from both sides showing it was actually used.</p></section>
     <h2>What I’d put in the release calendar</h2>
     <p>I’d use the slot for a compatibility test on one important payment route. I’d reserve a production cutover for when both banks can demonstrate a safe transition. An inventory alone would tell me what the gateway claims to support but leave the partner question unanswered.</p>
     <section class="now">
@@ -80,7 +93,7 @@
     <ol>
     <li><a href="https://www.nist.gov/cybersecurity-and-privacy/what-post-quantum-cryptography">National Institute of Standards and Technology · What is post-quantum cryptography?</a></li>
     <li><a href="https://csrc.nist.gov/pubs/ir/8547/final">NIST IR 8547 · Final publication and revision history</a></li>
-    <li><a href="https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf#page=20">NIST IR 8547 · Transition to Post-Quantum Cryptography Standards · transition schedule</a></li>
+    <li><a href="https://csrc.nist.gov/projects/crypto-transitions/timelines">NIST · Cryptographic Algorithm Transitions · 30 December 2026</a></li>
     <li><a href="https://rbi.org.in/notifications/reserve-bank-india-commercial-banks-cybersecurity-technology-risk-resilience-and-assurance-framework-directions-2026-updated-october-01-2026-13643">RBI · Commercial Banks — Cybersecurity, Technology: Risk, Resilience and Assurance Framework Directions, 2026 · paragraph 140 · RBI/DoS/2026-27/410</a></li>
     <li><a href="https://www.rbi.org.in/SCRIPTs/BS_PressReleaseDisplay.aspx?prid=64154">RBI · Q-SAFE committee report released for public feedback · 9 December 2026</a></li>
     <li><a href="https://rbi.org.in/Scripts/PublicationReportDetails.aspx?ID=1330&UrlPage=">RBI · Report of the Expert Committee on Quantum Secure and Adaptive Financial Ecosystem · paragraph 4.3.51</a></li>

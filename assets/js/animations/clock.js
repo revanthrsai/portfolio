@@ -6,11 +6,12 @@ const node=(x,y,t,c,w=130)=>box(x-w/2,y-23,w,46,c)+label(x,y+6,t,c)
 const line=(d,c,delay=0)=>`<path d="${d}" stroke="${c}" stroke-width="2" fill="none" opacity=".6"/><circle r="5" fill="${c}" style="offset-path:path('${d}');animation-delay:${delay}s" class="signal"/>`
 let art='',cap=''
 if(i===1){
-const india=k===0,xs=india?[85,260,435]:[105,415],years=india?[2027,2028,2029]:[2030,2035],titles=india?['Plan','Priority systems','Full adoption']:['Deprecate','Disallow']
-art=label(260,34,india?'INDIA  /  INDICATIVE PATH':'NIST  /  GENERAL TRANSITION',gold,15)+line('M30 119 H490',blue)
-xs.forEach((x,j)=>{art+=`<circle cx="${x}" cy="119" r="9" fill="${blue}" stroke="#151922" stroke-width="4"/>`+label(x,93,(india?'':'After ')+years[j],white,22)+label(x,158,titles[j],mint,17)})
-art+=label(260,213,'Q-Day remains undated',grey)
-cap=india?'The committee’s accelerated path covers planning, high-priority migration and a goal of full post-quantum or appropriate hybrid adoption.':'These dates concern new protection under NIST standards. A specific system may have earlier obligations.'
+const india=k===0,xs=[85,260,435],years=india?[2027,2028,2029]:[2027,2028,2032],titles=india?['Plan','Priority systems','Full adoption']:['Smaller curves','Other methods','General cutoff']
+art=label(260,34,india?'INDIA  /  INDICATIVE PATH':'NIST  /  AFTER 31 DECEMBER',gold,15)+line('M30 119 H490',blue)
+xs.forEach((x,j)=>{art+=`<circle cx="${x}" cy="119" r="9" fill="${blue}" stroke="#151922" stroke-width="4"/>`+label(x,93,years[j],white,22)+label(x,158,titles[j],mint,17)})
+if(!india) xs.forEach((x,j)=>{art+=label(x,182,['Legacy only','Deprecated','Planned'][j],white,16)})
+art+=label(260,222,'Q-Day remains undated',grey)
+cap=india?'The committee’s accelerated path covers planning, high-priority migration and a goal of full post-quantum or appropriate hybrid adoption.':'NIST update of 30 December 2026. Curves below 384 bits are deprecated now and restricted to legacy use after 31 December 2027. Other affected methods are deprecated after 31 December 2028. NIST plans a general cutoff for new protection after 31 December 2032.'
 }
 if(i===2){
 const y=k,x=7,z=10,end=y+x,X=t=>39+34*t
