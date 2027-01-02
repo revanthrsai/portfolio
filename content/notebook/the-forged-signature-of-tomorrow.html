@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#131314">
+<title>The forged signature of tomorrow · The Quantum Particle</title>
+<meta name="description" content="If a signature still verifies, why would a bank doubt an old payment instruction?">
+<link rel="icon" href="../../assets/images/mark.svg">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<link rel="stylesheet" href="../../assets/css/clock.css">
+</head>
+<body id="top">
+<svg aria-hidden="true" class="symbols"><defs>
+  <symbol id="out" viewBox="0 0 24 24"><path d="M4 20 20 4M5 4h15v15"/></symbol>
+</defs></svg>
+<header>
+  <div class="mast">
+    <a class="wordmark" href="../../index.html#home">The Quantum Particle</a>
+    <button type="button" id="menu" aria-controls="sections" aria-expanded="false" aria-label="Navigation menu">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+    <nav id="sections" aria-label="Explore my engineering hub">
+      <a href="../../index.html#about"><span>The&nbsp;</span>Particle</a>
+      <a href="../../index.html#notebook" aria-current="page"><span>The&nbsp;</span>Notebook</a>
+    </nav>
+    <a class="social" target="_blank" rel="noopener noreferrer" aria-label="GitHub" href="https://github.com/revanthrsai"><svg viewBox="0 0 24 24" class="solid"><path d="M12 1a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.24.77-.54v-2.1c-3.14.68-3.8-1.33-3.8-1.33-.52-1.3-1.26-1.65-1.26-1.65-1.02-.7.08-.69.08-.69 1.14.08 1.74 1.17 1.74 1.17 1.01 1.73 2.65 1.23 3.3.94.1-.73.4-1.23.72-1.51-2.51-.29-5.15-1.26-5.15-5.6 0-1.24.44-2.25 1.17-3.05-.11-.29-.5-1.44.11-3 0 0 .96-.31 3.1 1.16a10.9 10.9 0 0 1 5.64 0c2.14-1.47 3.1-1.16 3.1-1.16.61 1.56.22 2.71.11 3 .72.8 1.16 1.81 1.16 3.05 0 4.35-2.65 5.31-5.17 5.59.41.35.77 1.04.77 2.1v3.08c0 .3.2.65.78.54A11.25 11.25 0 0 0 12 1Z"/></svg></a>
+    <a class="social" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" href="https://www.linkedin.com/in/revanth-sai-2002/"><svg class="solid" viewBox="0 0 24 24"><path d="M3 2h18q1 0 1 1v18q0 1-1 1H3q-1 0-1-1V3q0-1 1-1m2 7v10h3V9zm1.5-5a1.8 1.8 0 1 0 .001 3.6A1.8 1.8 0 0 0 6.5 4M10 9v10h3v-5c0-3.4 3.6-3.6 3.6-.2V19h3v-6c0-5-4.8-5.1-6.6-3V9z" fill-rule="evenodd"/></svg></a>
+    <a class="contact" href="https://www.linkedin.com/in/revanth-sai-2002/" target="_blank" rel="noopener noreferrer">Get in touch <svg><use href="#out"/></svg></a>
+  </div>
+</header>
+<main class="inner reading">
+  <article>
+    <a class="eyebrow" href="index.html">← The Clock &nbsp; / &nbsp; 1.4</a>
+    <h1>The forged signature of tomorrow</h1>
+    <aside>If a signature still verifies, why would a bank doubt an old payment instruction?</aside>
+    <p>Revanth Sai Rayapati · Quantum-safe payments · 1.4</p>
+    <p class="example">Fictional payment dispute</p>
+    <blockquote>Two files carry the same payment reference.<br>They name different beneficiary accounts.<br>Your signature checker accepts both. Which one did the bank act on?</blockquote>
+    <p>In this fictional dispute, a company says it instructed its bank to pay a supplier’s usual account. The bank’s archive contains a signed instruction naming a different account. The company supplies its own signed copy. Both files display the same date, and both signatures verify against the company’s historical public key.</p>
+    <p>The operations team can establish where the money went. In this example, the receiving bank has confirmed which account it credited. What remains in doubt is which version the bank accepted before releasing the payment.</p>
+    <p>Start by resisting a very tempting conclusion. Two valid signatures do not establish a forgery. The company might have signed a correction. The bank might have retained a superseded version. A good investigation has to distinguish those possibilities too.</p>
+    <h2 id="signatures">What did the green tick actually check?</h2>
+    <p>A digital signature ties a specific sequence of data to a signing key. The signer uses a private key to produce the signature. A verifier uses the corresponding public key to check whether the signature matches the data. <sup><a href="https://csrc.nist.gov/pubs/fips/186-5/final">[1]</a></sup></p>
+    <p>In our example, the beneficiary account is part of the signed data. Change that account in the bank’s file and leave the signature untouched, and verification should fail. That’s an important control against alteration.</p>
+    <p>But each file in the dispute comes with its own matching signature. Running the check again tells us nothing about the order in which the files arrived. It also cannot establish whether the person who approved the payment had authority to change the beneficiary.</p>
+    <p>You need records of the approval and receipt for those questions. A signature checker has no access to either unless the system deliberately supplies and validates that evidence.</p>
+    <figure id="viz4"><small>04 &nbsp; / &nbsp; INTERACTIVE EXAMPLE</small>
+    <h3>Which file drove the transfer?</h3><div class="switch"><button type="button" aria-pressed="true" onclick="update(this,4,0)">Signatures only</button><button type="button" aria-pressed="false" onclick="update(this,4,1)">Reveal records</button></div>
+    <svg viewBox="0 0 520 243" role="img" aria-label="Which file drove the transfer?"><g><text x="260" y="29" font-size="15" text-anchor="middle" fill="#aeb9cd" font-weight="600">SAME REFERENCE  /  TWO VERSIONS</text><rect x="23" y="56" width="136" height="46" fill="#a8c7fa" fill-opacity=".10" stroke="#a8c7fa" stroke-opacity=".6" rx="10"/><text x="91" y="85" font-size="17" text-anchor="middle" fill="#a8c7fa" font-weight="600">Account A</text><path d="M159 79 h42" stroke="#a8c7fa" stroke-width="2" fill="none" opacity=".6"/><circle r="5" fill="#a8c7fa" style="offset-path:path('M159 79 h42');animation-delay:0s" class="signal"/><rect x="202.5" y="56" width="121" height="46" fill="#80dfc8" fill-opacity=".10" stroke="#80dfc8" stroke-opacity=".6" rx="10"/><text x="263" y="85" font-size="17" text-anchor="middle" fill="#80dfc8" font-weight="600">Verified ✓</text><rect x="23" y="141" width="136" height="46" fill="#a8c7fa" fill-opacity=".10" stroke="#a8c7fa" stroke-opacity=".6" rx="10"/><text x="91" y="170" font-size="17" text-anchor="middle" fill="#a8c7fa" font-weight="600">Account B</text><path d="M159 164 h42" stroke="#a8c7fa" stroke-width="2" fill="none" opacity=".6"/><circle r="5" fill="#a8c7fa" style="offset-path:path('M159 164 h42');animation-delay:0s" class="signal"/><rect x="202.5" y="141" width="121" height="46" fill="#80dfc8" fill-opacity=".10" stroke="#80dfc8" stroke-opacity=".6" rx="10"/><text x="263" y="170" font-size="17" text-anchor="middle" fill="#80dfc8" font-weight="600">Verified ✓</text><text x="419" y="132" font-size="44" text-anchor="middle" fill="#fdd663" font-weight="600">?</text><text x="260" y="222" font-size="17" text-anchor="middle" fill="#f6f7fc" font-weight="600">Signature checks alone</text></g></svg>
+    <figcaption aria-live="polite">Both signatures pass. Nothing here tells you which instruction the bank accepted.</figcaption><button class="replay" onclick="replay(this.closest('figure'))">↻ Replay</button></figure>
+    <h2>What changes if the signing method becomes unreliable?</h2>
+    <p>Suppose that at some future point someone can produce convincing signatures under the old public key without the company’s permission. This is a hypothetical risk for certain public-key signature methods in the presence of a sufficiently capable quantum computer. Nobody needs to assume that this has happened to the company in our example. <sup><a href="https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf">[2]</a></sup></p>
+    <p>An honest signature created years earlier can still pass the same mathematical check. The problem is that a newly created imitation could pass it too.</p>
+    <p>Couldn’t the investigator just look at the date inside the signed file?</p>
+    <p>The date is part of what the signer asserts. A signature over a date protects that statement against changes. It doesn’t provide an independent witness that the file existed on that date.</p>
+    <p>The strongest question the investigator can ask now is a historical one. What evidence did the bank create at the time, while it still trusted the method?</p>
+    <h2 id="ml-dsa">Where ML-DSA helps</h2>
+    <p>For new instructions, one option is the <strong>Module-Lattice-Based Digital Signature Algorithm (ML-DSA)</strong>. The National Institute of Standards and Technology specifies it in Federal Information Processing Standard 204. It lets a sender sign data and a recipient verify it using a post-quantum signature scheme. Signing leaves the payment details readable to anyone who has the file. <sup><a href="https://csrc.nist.gov/pubs/fips/204/final">[3]</a></sup></p>
+    <p>A useful acceptance test would send a synthetic instruction through the full route. Can the corporate signing tool produce the new signature? Does the gateway preserve the signed data? Can the archive verify what it retrieves? Passing a gateway test alone leaves the archive untested.</p>
+    <p>Switching to ML-DSA for tomorrow’s instructions leaves yesterday’s evidence problem open. To investigate the disputed payment, go back to the instant the bank received the file.</p>
+    <h2 id="time-stamps">The receipt that matters</h2>
+    <p>Imagine that, when the bank received the instruction, it preserved the exact signed file and its signature. It calculated a hash, a compact digital fingerprint of that package, and sent the fingerprint to a trusted time-stamping service.</p>
+    <p>The service returned a signed token binding the fingerprint to a time. With a trustworthy service and a valid token, the bank has independent evidence that the matching package existed by then. The Time-Stamp Protocol specifies how the request and the signed response fit together. <sup><a href="https://www.rfc-editor.org/rfc/rfc3161.html">[4]</a></sup></p>
+    <p>Notice the limit. The time stamp alone cannot prove that this bank received the file, that the customer authorised it, or that it was the final instruction. A copy could have existed elsewhere at exactly the same time.</p>
+    <p>Now add the bank’s protected receipt record linking that fingerprint to the incoming request. Add the original signature validation result, the approval history and the record linking the accepted version to the outgoing transfer.</p>
+    <p>With those records intact, the investigator can follow one version of the instruction from arrival to release. If a correction arrived, the sequence should show which version it replaced and whether the bank accepted it before the payment left.</p>
+    <h2>Why signing the archive again can fall short</h2>
+    <p>Suppose the bank discovers the evidence gap only after the old method has become unreliable. It applies a modern signature to every file in the archive.</p>
+    <p>That can protect what the bank holds from this point onward. It cannot tell the investigator which of two conflicting copies was genuine before the archive was signed again.</p>
+    <p>There’s a better opportunity while the original evidence is still trustworthy. Validate it, preserve the result and renew its protection before the methods supporting it become unreliable. The Evidence Record Syntax standard describes ways to renew archival evidence, including when the fingerprint method itself needs replacement. <sup><a href="https://www.rfc-editor.org/rfc/rfc4998.html">[5]</a></sup></p>
+    <p>That work has an ongoing cost. Someone must monitor the methods, keep the records readable and test whether the evidence can still be verified. A time-stamping service has signing keys and trust dependencies of its own.</p>
+    <p>For a payment record that may face a long dispute, I’d ask the bank’s records, security and legal teams to agree on what they will need to demonstrate. That decision determines which evidence is worth preserving and for how long.</p>
+    <section class="op"><small>MY ENGINEERING TAKE</small>
+    <p>I’d keep the payment reference and the accepted file version together. A reference can survive a correction. If the release record points only to that reference, two perfectly valid files can leave the investigator guessing.</p></section>
+    <section class="now">
+    <h3>Do this now</h3>
+    <ul>
+    <li>Create a signed test instruction and an authorised correction with the same reference.</li>
+    <li>Ask a colleague to identify the accepted version and show which one drove the transfer.</li>
+    <li>Check what independent evidence would remain if the original signature became unreliable.</li></ul></section>
+    <p>If the answer is a green tick beside each file, you’ve found the missing requirement.</p>
+    <p>The bank needs to be able to explain how it chose one instruction over the other. The best time to collect that evidence is when it makes the choice.</p>
+    <p>In the next series, we’ll follow a payment from the customer’s app to the beneficiary bank and identify exactly where each of those trust decisions happens.</p>
+    <h2>Sources</h2>
+    <ol>
+    <li><a href="https://csrc.nist.gov/pubs/fips/186-5/final">National Institute of Standards and Technology · Digital Signature Standard</a></li>
+    <li><a href="https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf">NIST IR 8547 · Transition to Post-Quantum Cryptography Standards</a></li>
+    <li><a href="https://csrc.nist.gov/pubs/fips/204/final">National Institute of Standards and Technology · Module-Lattice-Based Digital Signature Standard</a></li>
+    <li><a href="https://www.rfc-editor.org/rfc/rfc3161.html">Internet Engineering Task Force · Time-Stamp Protocol</a></li>
+    <li><a href="https://www.rfc-editor.org/rfc/rfc4998.html">Internet Engineering Task Force · Evidence Record Syntax, archive time-stamp renewal</a></li></ol>
+  </article>
+  <nav class="pager" aria-label="The Clock articles">
+    <a href="recorded-today-read-later.html">← Recorded today, read later</a>
+    <a href="index.html">All articles →</a>
+  </nav>
+</main>
+<footer>© Revanth Sai Rayapati <a href="#top">Back to top ↑</a></footer>
+<script src="../../assets/js/navigation.js"></script>
+<script src="../../assets/js/animations/clock.js"></script>
+</body>
+</html>

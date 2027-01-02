@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 204">
+<defs><radialGradient id="glow"><stop stop-color="#6b4fbb" stop-opacity=".48"/><stop offset="1" stop-color="#191c25"/></radialGradient><linearGradient id="ink"><stop stop-color="#6b4fbb"/><stop offset=".55" stop-color="#a8c7fa"/><stop offset="1" stop-color="#6b4fbb"/></linearGradient></defs>
+<rect width="360" height="204" fill="url(#glow)"/>
+<g fill="none" stroke="url(#ink)" stroke-width=".95" opacity=".78">
+<ellipse cx="180" cy="102" rx="84" ry="52" transform="rotate(0 180 102)"/>
+<ellipse cx="180" cy="102" rx="84" ry="52" transform="rotate(5.625 180 102)"/>
+<ellipse cx="180" cy="102" rx="84" ry="52" transform="rotate(11.25 180 102)"/>
+<ellipse cx="180" cy="102" rx="84" ry="52" transform="rotate(16.875 180 102)"/>
+<ellipse cx="180" cy="102" rx="84" ry="52" transform="rotate(22.5 180 102)"/>
+<ellipse cx="180" cy="102" rx="84" ry="52" transform="rotate(28.125 180 102)"/>
+<ellipse cx="180" cy="102" rx="84" ry="52" transform="rotate(33.75 180 102)"/>
+<ellipse cx="180" cy="102" rx="84" ry="52" transform="rotate(39.375 180 102)"/>
+<ellipse cx="180" cy="102" rx="84" ry="52" transform="rotate(45 180 102)"/>
+<ellipse cx="180" cy="102" rx="84" ry="52" transform="rotate(50.625 180 102)"/>
+<ellipse cx="180" cy="102" rx="84" ry="52" transform="rotate(56.25 180 102)"/>
+<ellipse cx="180" cy="102" rx="84" ry="52" transform="rotate(61.875 180 102)"/>
+<ellipse cx="180" cy="102" rx="84" ry="52" transform="rotate(67.5 180 102)"/>
+<ellipse cx="180" cy="102" rx="84" ry="52" transform="rotate(73.125 180 102)"/>
+<ellipse cx="180" cy="102" rx="84" ry="52" transform="rotate(78.75 180 102)"/>
+<ellipse cx="180" cy="102" rx="84" ry="52" transform="rotate(84.375 180 102)"/>
+<ellipse cx="180" cy="102" rx="84" ry="52" transform="rotate(90 180 102)"/>
+<ellipse cx="180" cy="102" rx="84" ry="52" transform="rotate(95.625 180 102)"/>
+<ellipse cx="180" cy="102" rx="84" ry="52" transform="rotate(101.25 180 102)"/>
+<ellipse cx="180" cy="102" rx="84" ry="52" transform="rotate(106.875 180 102)"/>
+<ellipse cx="180" cy="102" rx="84" ry="52" transform="rotate(112.5 180 102)"/>
+<ellipse cx="180" cy="102" rx="84" ry="52" transform="rotate(118.125 180 102)"/>
+<ellipse cx="180" cy="102" rx="84" ry="52" transform="rotate(123.75 180 102)"/>
+<ellipse cx="180" cy="102" rx="84" ry="52" transform="rotate(129.375 180 102)"/>
+<ellipse cx="180" cy="102" rx="84" ry="52" transform="rotate(135 180 102)"/>
+<ellipse cx="180" cy="102" rx="84" ry="52" transform="rotate(140.625 180 102)"/>
+<ellipse cx="180" cy="102" rx="84" ry="52" transform="rotate(146.25 180 102)"/>
+<ellipse cx="180" cy="102" rx="84" ry="52" transform="rotate(151.875 180 102)"/>
+<ellipse cx="180" cy="102" rx="84" ry="52" transform="rotate(157.5 180 102)"/>
+<ellipse cx="180" cy="102" rx="84" ry="52" transform="rotate(163.125 180 102)"/>
+<ellipse cx="180" cy="102" rx="84" ry="52" transform="rotate(168.75 180 102)"/>
+<ellipse cx="180" cy="102" rx="84" ry="52" transform="rotate(174.375 180 102)"/>
+</g><path d="M180 48V102L224 121" stroke="#a8c7fa" stroke-linecap="round" stroke-width="4" fill="none"/><circle cx="180" cy="102" r="5" fill="#fff"/></svg>

@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#131314">
+<title>The deadline with no date · The Quantum Particle</title>
+<meta name="description" content="What should a bank do about Q-Day when nobody can put it on a calendar?">
+<link rel="icon" href="../../assets/images/mark.svg">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<link rel="stylesheet" href="../../assets/css/clock.css">
+</head>
+<body id="top">
+<svg aria-hidden="true" class="symbols"><defs>
+  <symbol id="out" viewBox="0 0 24 24"><path d="M4 20 20 4M5 4h15v15"/></symbol>
+</defs></svg>
+<header>
+  <div class="mast">
+    <a class="wordmark" href="../../index.html#home">The Quantum Particle</a>
+    <button type="button" id="menu" aria-controls="sections" aria-expanded="false" aria-label="Navigation menu">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+    <nav id="sections" aria-label="Explore my engineering hub">
+      <a href="../../index.html#about"><span>The&nbsp;</span>Particle</a>
+      <a href="../../index.html#notebook" aria-current="page"><span>The&nbsp;</span>Notebook</a>
+    </nav>
+    <a class="social" target="_blank" rel="noopener noreferrer" aria-label="GitHub" href="https://github.com/revanthrsai"><svg viewBox="0 0 24 24" class="solid"><path d="M12 1a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.24.77-.54v-2.1c-3.14.68-3.8-1.33-3.8-1.33-.52-1.3-1.26-1.65-1.26-1.65-1.02-.7.08-.69.08-.69 1.14.08 1.74 1.17 1.74 1.17 1.01 1.73 2.65 1.23 3.3.94.1-.73.4-1.23.72-1.51-2.51-.29-5.15-1.26-5.15-5.6 0-1.24.44-2.25 1.17-3.05-.11-.29-.5-1.44.11-3 0 0 .96-.31 3.1 1.16a10.9 10.9 0 0 1 5.64 0c2.14-1.47 3.1-1.16 3.1-1.16.61 1.56.22 2.71.11 3 .72.8 1.16 1.81 1.16 3.05 0 4.35-2.65 5.31-5.17 5.59.41.35.77 1.04.77 2.1v3.08c0 .3.2.65.78.54A11.25 11.25 0 0 0 12 1Z"/></svg></a>
+    <a class="social" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" href="https://www.linkedin.com/in/revanth-sai-2002/"><svg class="solid" viewBox="0 0 24 24"><path d="M3 2h18q1 0 1 1v18q0 1-1 1H3q-1 0-1-1V3q0-1 1-1m2 7v10h3V9zm1.5-5a1.8 1.8 0 1 0 .001 3.6A1.8 1.8 0 0 0 6.5 4M10 9v10h3v-5c0-3.4 3.6-3.6 3.6-.2V19h3v-6c0-5-4.8-5.1-6.6-3V9z" fill-rule="evenodd"/></svg></a>
+    <a class="contact" href="https://www.linkedin.com/in/revanth-sai-2002/" target="_blank" rel="noopener noreferrer">Get in touch <svg><use href="#out"/></svg></a>
+  </div>
+</header>
+<main class="inner reading">
+  <article>
+    <a class="eyebrow" href="index.html">← The Clock &nbsp; / &nbsp; 1.1</a>
+    <h1>The deadline with no date</h1>
+    <aside>What should a bank do about Q-Day when nobody can put it on a calendar?</aside>
+    <p>Revanth Sai Rayapati · Quantum-safe payments · 1.1</p>
+    <p class="example">Release planning scenario</p>
+    <blockquote>The gateway team has room for one more change before a release freeze. A partner wants faster acknowledgements. Security wants a trial of quantum-resistant protection. Only one request has a deadline in the planning tool.</blockquote>
+    <p>Put yourself in the release manager’s chair. Delaying the first change means more calls from a partner whose payments look stuck. Delaying the second appears to cost nothing this quarter. That’s exactly why the second request is so easy to postpone.</p>
+    <h2 id="q-day">What would actually happen on Q-Day?</h2>
+    <p>Q-Day is shorthand for the point when a quantum computer becomes capable of defeating a form of public-key cryptography that people rely on in practice. Public-key cryptography lets two parties establish a shared secret or verify a signature without first sharing a private key.</p>
+    <p>The phrase makes it sound as though every payment terminal will flash red on the same morning. Think about what the gateway would actually see.</p>
+    <p>A bank sends a payment instruction. The connection opens, the message passes validation, the receiving bank acknowledges it and the money moves. Every dashboard could stay green. A change in what someone else can compute needn’t generate a single error in your application.</p>
+    <p>That’s why the word “capable” matters. The question is whether a machine can do a particular job against a particular cryptographic system in a useful amount of time. A laboratory milestone alone can’t tell you that. The National Institute of Standards and Technology (NIST) explains why the timing is uncertain. <sup><a href="https://www.nist.gov/cybersecurity-and-privacy/what-post-quantum-cryptography">[1]</a></sup></p>
+    <h2 id="timelines">Which dates belong on the plan?</h2>
+    <p>On 27 October 2026, NIST published its <strong>final</strong> transition plan, NIST IR 8547, in its Interagency or Internal Report series. Its general transition plan calls for deprecating quantum-vulnerable public-key methods after 2030 and disallowing their use for new protection after 2035 under NIST standards. Deprecation means you should be moving away from a method even if its use is still allowed. Some United States federal systems have earlier deadlines. <sup><a href="https://csrc.nist.gov/pubs/ir/8547/final">[2]</a></sup> <sup><a href="https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf#page=20">[3]</a></sup></p>
+    <p>For a commercial bank in India, start with the Reserve Bank of India (RBI). Paragraph 140 of its 2026 commercial-bank cybersecurity directions requires strong cryptographic settings and internationally accepted, published standards that haven’t been deprecated or shown to be insecure or vulnerable. That provision doesn’t specify a single quantum cutover date. <sup><a href="https://rbi.org.in/notifications/reserve-bank-india-commercial-banks-cybersecurity-technology-risk-resilience-and-assurance-framework-directions-2026-updated-october-01-2026-13643">[4]</a></sup></p>
+    <p>There’s a separate planning signal. The RBI released its Quantum Secure and Adaptive Financial Ecosystem (Q-SAFE) committee report for public feedback. Paragraph 4.3.51 proposes an accelerated path for banking and other covered sectors. Plan and classify risks by <strong>2027</strong>, move high-priority systems by <strong>2028</strong>, and work towards full post-quantum or appropriate hybrid adoption by <strong>2029</strong>. Post-quantum methods are designed to withstand attacks by quantum computers. A hybrid approach combines them with traditional protection. These are indicative committee milestones. Check current directions and scheme obligations for your institution before treating a date as binding. <sup><a href="https://www.rbi.org.in/SCRIPTs/BS_PressReleaseDisplay.aspx?prid=64154">[5]</a></sup> <sup><a href="https://rbi.org.in/Scripts/PublicationReportDetails.aspx?ID=1330&UrlPage=">[6]</a></sup></p>
+    <figure id="viz1"><small>01 &nbsp; / &nbsp; INTERACTIVE GUIDE</small>
+    <h3>Two calendars, one decision</h3><div class="switch"><button type="button" aria-pressed="true" onclick="update(this,1,0)">India · Q-SAFE</button><button type="button" aria-pressed="false" onclick="update(this,1,1)">United States · NIST</button></div>
+    <svg viewBox="0 0 520 243" role="img" aria-label="Two calendars, one decision"><g><text x="260" y="34" font-size="15" text-anchor="middle" fill="#fdd663" font-weight="600">INDIA  /  INDICATIVE PATH</text><path d="M30 119 H490" stroke="#a8c7fa" stroke-width="2" fill="none" opacity=".6"/><circle r="5" fill="#a8c7fa" style="offset-path:path('M30 119 H490');animation-delay:0s" class="signal"/><circle cx="85" cy="119" r="9" fill="#a8c7fa" stroke="#151922" stroke-width="4"/><text x="85" y="93" font-size="22" text-anchor="middle" fill="#f6f7fc" font-weight="600">2027</text><text x="85" y="158" font-size="17" text-anchor="middle" fill="#80dfc8" font-weight="600">Plan</text><circle cx="260" cy="119" r="9" fill="#a8c7fa" stroke="#151922" stroke-width="4"/><text x="260" y="93" font-size="22" text-anchor="middle" fill="#f6f7fc" font-weight="600">2028</text><text x="260" y="158" font-size="17" text-anchor="middle" fill="#80dfc8" font-weight="600">Priority systems</text><circle cx="435" cy="119" r="9" fill="#a8c7fa" stroke="#151922" stroke-width="4"/><text x="435" y="93" font-size="22" text-anchor="middle" fill="#f6f7fc" font-weight="600">2029</text><text x="435" y="158" font-size="17" text-anchor="middle" fill="#80dfc8" font-weight="600">Full adoption</text><text x="260" y="213" font-size="17" text-anchor="middle" fill="#aeb9cd" font-weight="600">Q-Day remains undated</text></g></svg>
+    <figcaption aria-live="polite">The committee’s accelerated path covers planning, high-priority migration and a goal of full post-quantum or appropriate hybrid adoption.</figcaption><button class="replay" onclick="replay(this.closest('figure'))">↻ Replay</button></figure>
+    <h2 id="gateways">Follow one instruction through the gateway</h2>
+    <p>Take a corporate payment file arriving at a bank. In this example, the connection protects the contents in transit. The company has also signed the file so the bank can check its origin and integrity after the connection closes.</p>
+    <p>The connection needs a secret. During setup, the two systems agree on key material that lets them encrypt and decrypt the traffic. If that agreement relies solely on a public-key method vulnerable to a future quantum computer, someone who preserved enough of the exchange and the protected traffic might eventually read the file.</p>
+    <p>The signature answers a different question. The company uses a private key to sign the file. The bank uses the corresponding public key to check the signature. If the signing method eventually becomes forgeable, the bank needs another reliable way to distinguish genuine instructions from convincing imitations.</p>
+    <p>One payment has just given you two engineering decisions. How long must the file stay private? How long will anyone rely on its signature?</p>
+    <p>Try putting those questions to the same owner. The first might go to the team responsible for customer data. The second might take you to the people who handle disputed payments. Neither team needs a quantum computer to tell you what would be at stake.</p>
+    <h2>Can’t we wait for the vendor?</h2>
+    <p>Suppose the gateway supplier offers an upgrade tomorrow. You install it in a test environment. Your own endpoints connect successfully. Then you try a partner bank that still supports only the old method.</p>
+    <p>What should the gateway do? Refuse the connection and interrupt the payment flow? Accept the older protection and record an exception? Who gets to approve that exception, and how will anyone know when it can be removed?</p>
+    <p>Those are decisions you can rehearse today. Waiting for a firm prediction leaves all of them on the critical path once the pressure to migrate arrives.</p>
+    <p>There’s useful evidence from payments infrastructure itself. In the second phase of Project Leap, the Bank for International Settlements and its partners tested post-quantum signatures on liquidity transfers, the movements of funds that help institutions meet payment obligations. The team had to change multiple components in an existing payment system. The tests succeeded, and processing took longer in that setup. <sup><a href="https://www.bis.org/project/leap">[7]</a></sup></p>
+    <p>That finding is a reason to measure your own system. The experiment can’t tell your operations team how much slower your own gateway would be.</p>
+    <section class="op"><small>MY ENGINEERING TAKE</small>
+    <p>I’d ask the partner to join the test before booking the change window. A gateway can advertise support for a new method while every live payment still uses the old one. The evidence I want is a connection record from both ends.</p></section>
+    <h2>What I’d put in the release calendar</h2>
+    <p>I’d use the slot for a compatibility test on one important payment route. I’d reserve a production cutover for when both banks can demonstrate a safe transition. An inventory alone would tell me what the gateway claims to support but leave the partner question unanswered.</p>
+    <section class="now">
+    <h3>Do this now</h3>
+    <ul>
+    <li>Pick a payment route and confirm which rules and target dates apply to it.</li>
+    <li>Test a synthetic payment with the partner and record the protection each endpoint selected.</li>
+    <li>Agree who can approve an exception if the new method is unavailable.</li></ul></section>
+    <p>That gives the release manager something concrete to buy with the slot. Both banks learn whether they can change protection without interrupting the payment flow.</p>
+    <p>And there’s one more reason to start early. Even if you finish the upgrade before a powerful enough machine arrives, a file sent on your last day using the old connection may still need years of privacy.</p>
+    <p>How early would you have to start to protect that file?</p>
+    <h2>Sources</h2>
+    <ol>
+    <li><a href="https://www.nist.gov/cybersecurity-and-privacy/what-post-quantum-cryptography">National Institute of Standards and Technology · What is post-quantum cryptography?</a></li>
+    <li><a href="https://csrc.nist.gov/pubs/ir/8547/final">NIST IR 8547 · Final publication and revision history</a></li>
+    <li><a href="https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf#page=20">NIST IR 8547 · Transition to Post-Quantum Cryptography Standards · transition schedule</a></li>
+    <li><a href="https://rbi.org.in/notifications/reserve-bank-india-commercial-banks-cybersecurity-technology-risk-resilience-and-assurance-framework-directions-2026-updated-october-01-2026-13643">RBI · Commercial Banks — Cybersecurity, Technology: Risk, Resilience and Assurance Framework Directions, 2026 · paragraph 140 · RBI/DoS/2026-27/410</a></li>
+    <li><a href="https://www.rbi.org.in/SCRIPTs/BS_PressReleaseDisplay.aspx?prid=64154">RBI · Q-SAFE committee report released for public feedback · 9 December 2026</a></li>
+    <li><a href="https://rbi.org.in/Scripts/PublicationReportDetails.aspx?ID=1330&UrlPage=">RBI · Report of the Expert Committee on Quantum Secure and Adaptive Financial Ecosystem · paragraph 4.3.51</a></li>
+    <li><a href="https://www.bis.org/project/leap">Bank for International Settlements · Project Leap, phase two</a></li></ol>
+  </article>
+  <nav class="pager" aria-label="The Clock articles">
+    <a href="index.html">← All articles</a>
+    <a href="you-may-already-be-late.html">You may already be late →</a>
+  </nav>
+</main>
+<footer>© Revanth Sai Rayapati <a href="#top">Back to top ↑</a></footer>
+<script src="../../assets/js/navigation.js"></script>
+<script src="../../assets/js/animations/clock.js"></script>
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#131314">
+<title>You may already be late · The Quantum Particle</title>
+<meta name="description" content="How much time does a bank really have to protect its payroll files?">
+<link rel="icon" href="../../assets/images/mark.svg">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<link rel="stylesheet" href="../../assets/css/clock.css">
+</head>
+<body id="top">
+<svg aria-hidden="true" class="symbols"><defs>
+  <symbol id="out" viewBox="0 0 24 24"><path d="M4 20 20 4M5 4h15v15"/></symbol>
+</defs></svg>
+<header>
+  <div class="mast">
+    <a class="wordmark" href="../../index.html#home">The Quantum Particle</a>
+    <button type="button" id="menu" aria-controls="sections" aria-expanded="false" aria-label="Navigation menu">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+    <nav id="sections" aria-label="Explore my engineering hub">
+      <a href="../../index.html#about"><span>The&nbsp;</span>Particle</a>
+      <a href="../../index.html#notebook" aria-current="page"><span>The&nbsp;</span>Notebook</a>
+    </nav>
+    <a class="social" target="_blank" rel="noopener noreferrer" aria-label="GitHub" href="https://github.com/revanthrsai"><svg viewBox="0 0 24 24" class="solid"><path d="M12 1a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.24.77-.54v-2.1c-3.14.68-3.8-1.33-3.8-1.33-.52-1.3-1.26-1.65-1.26-1.65-1.02-.7.08-.69.08-.69 1.14.08 1.74 1.17 1.74 1.17 1.01 1.73 2.65 1.23 3.3.94.1-.73.4-1.23.72-1.51-2.51-.29-5.15-1.26-5.15-5.6 0-1.24.44-2.25 1.17-3.05-.11-.29-.5-1.44.11-3 0 0 .96-.31 3.1 1.16a10.9 10.9 0 0 1 5.64 0c2.14-1.47 3.1-1.16 3.1-1.16.61 1.56.22 2.71.11 3 .72.8 1.16 1.81 1.16 3.05 0 4.35-2.65 5.31-5.17 5.59.41.35.77 1.04.77 2.1v3.08c0 .3.2.65.78.54A11.25 11.25 0 0 0 12 1Z"/></svg></a>
+    <a class="social" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" href="https://www.linkedin.com/in/revanth-sai-2002/"><svg class="solid" viewBox="0 0 24 24"><path d="M3 2h18q1 0 1 1v18q0 1-1 1H3q-1 0-1-1V3q0-1 1-1m2 7v10h3V9zm1.5-5a1.8 1.8 0 1 0 .001 3.6A1.8 1.8 0 0 0 6.5 4M10 9v10h3v-5c0-3.4 3.6-3.6 3.6-.2V19h3v-6c0-5-4.8-5.1-6.6-3V9z" fill-rule="evenodd"/></svg></a>
+    <a class="contact" href="https://www.linkedin.com/in/revanth-sai-2002/" target="_blank" rel="noopener noreferrer">Get in touch <svg><use href="#out"/></svg></a>
+  </div>
+</header>
+<main class="inner reading">
+  <article>
+    <a class="eyebrow" href="index.html">← The Clock &nbsp; / &nbsp; 1.2</a>
+    <h1>You may already be late</h1>
+    <aside>How much time does a bank really have to protect its payroll files?</aside>
+    <p>Revanth Sai Rayapati · Quantum-safe payments · 1.2</p>
+    <p class="example">Fictional planning inputs</p>
+    <blockquote>By the time the team closes the migration ticket, the last payroll file sent over the old connection has already done its job. The employees have been paid. Their salaries could stay sensitive for years.</blockquote>
+    <p>In this worked example, an employer sends the bank a batch of names, account details and amounts to credit. Follow the final batch all the way to the day those details stop mattering.</p>
+    <p>Suppose someone had saved the encrypted transmission and the connection setup messages needed to interpret it later. Switching the connection tomorrow would improve protection for the next batch. It would do nothing to change the copy already in someone else’s hands. <sup><a href="https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf#page=15">[1]</a></sup></p>
+    <h2 id="mosca">Three questions for three different teams</h2>
+    <p>Michele Mosca’s inequality gives us a way to work backward from that last file. The European Telecommunications Standards Institute includes this approach in its framework for planning quantum-safe migrations. You can use it with three estimates, each measured from a clearly defined starting point. <sup><a href="https://www.etsi.org/deliver/etsi_tr/104000_104099/104016/01.01.01_60/tr_104016v010101p.pdf#page=31">[2]</a></sup></p>
+    <p><strong>X is the life of the secret.</strong> Ask the payroll data owner how long disclosure of a newly sent file could harm the people in it. Start counting when the file is sent. A bank might delete a working copy overnight while the salary information remains sensitive for years.</p>
+    <p><strong>Y is the time to finish the change.</strong> Ask the delivery team how long it would take, starting today, to protect the last affected transfer. Include the employer’s software, the bank’s gateway, partner testing and any fallback route still carrying real files.</p>
+    <p><strong>Z is the time until the threat becomes practical.</strong> Ask the risk team to choose a planning scenario for when the protection on this route could be defeated. Record how far away that point is from today. Keep several scenarios on the table because nobody can supply a reliable arrival date. <sup><a href="https://www.nist.gov/cybersecurity-and-privacy/what-post-quantum-cryptography">[3]</a></sup></p>
+    <p>Here’s the test for a route that keeps sending sensitive files under the old protection until cutover.</p>
+    <p><strong>X + Y > Z</strong></p>
+    <p>Read it from the last payroll run. The file goes out roughly Y years from now. It needs another X years of privacy. If the threat becomes practical before those years are up, the file could become readable while its contents still matter.</p>
+    <h2 id="payroll">Put it on a calendar</h2>
+    <p>Use a deliberately fictional set of numbers. These are inputs for a planning exercise, with no claim about a bank’s retention policy or the arrival of a quantum computer.</p>
+    <p>Suppose a salary file needs <strong>seven years</strong> of privacy. Moving the last employer takes <strong>four years</strong>. For this exercise, the risk team asks what happens if the threat becomes practical <strong>ten years</strong> from today.</p>
+    <p>A file sent today needs protection through year seven. Under this particular scenario, that file’s privacy window ends before the threat arrives.</p>
+    <p>Now move to the last file. It leaves near the end of year four and needs protection until nearly year eleven. The exposure appears around year ten. The project could finish six years ahead of the assumed threat and still leave roughly a year of that file’s sensitive life uncovered.</p>
+    <p>That’s the uncomfortable part of the calculation. The migration team can hit every milestone on its plan and still miss the deadline that matters to the customer.</p>
+    <figure id="viz2"><small>02 &nbsp; / &nbsp; INTERACTIVE EXAMPLE</small>
+    <h3>Move the last payroll run</h3><div class="switch"><label>Migration time <output>4 years</output><input aria-label="Migration time in years" type="range" min="2" max="6" value="4" oninput="update(this,2,+this.value)"></label></div>
+    <svg viewBox="0 0 520 243" role="img" aria-label="Move the last payroll run"><g><text x="260" y="29" font-size="15" text-anchor="middle" fill="#aeb9cd" font-weight="600">YEARS FROM TODAY  /  WORKED EXAMPLE</text><rect x="39" y="46" width="136" height="40" fill="#a8c7fa" fill-opacity=".10" stroke="#a8c7fa" stroke-opacity=".6" rx="10"/><text x="107" y="72" font-size="19" text-anchor="middle" fill="#a8c7fa" font-weight="600">4 yr</text><rect x="175" y="94" width="238" height="42" fill="#80dfc8" fill-opacity=".10" stroke="#80dfc8" stroke-opacity=".6" rx="10"/><text x="243" y="121" font-size="18" text-anchor="middle" fill="#80dfc8" font-weight="600">7 yr private</text><rect x="379" y="94" width="34" height="42" fill="#f28b82" fill-opacity=".10" stroke="#f28b82" stroke-opacity=".6" rx="10"/><path d="M39 160 H413" stroke="#fdd663" stroke-width="2" fill="none" opacity=".6"/><circle r="5" fill="#fdd663" style="offset-path:path('M39 160 H413');animation-delay:0s" class="signal"/><path stroke="#f28b82" d="M379 40 V176" stroke-width="2" stroke-dasharray="5 4"/><text x="39" y="191" font-size="17" text-anchor="middle" fill="#f6f7fc" font-weight="600">0</text><text x="175" y="191" font-size="17" text-anchor="middle" fill="#a8c7fa" font-weight="600">4</text><text x="379" y="191" font-size="17" text-anchor="middle" fill="#f28b82" font-weight="600">10</text><text x="379" y="218" font-size="16" text-anchor="middle" fill="#f28b82" font-weight="600">Threat scenario</text></g></svg>
+    <figcaption aria-live="polite">Last file in year 4. Privacy needed until year 11. 1 year of potential exposure.</figcaption><button class="replay" onclick="replay(this.closest('figure'))">↻ Replay</button></figure>
+    <h2>How late is too late?</h2>
+    <p>Subtract the secrecy lifetime and the migration duration from the assumed time remaining.</p>
+    <p><strong>Room to delay = Z − X − Y</strong></p>
+    <p>In our example, ten minus seven minus four gives <strong>minus one year</strong>. Under those assumptions, a four-year rollout would have needed to begin a year ago to reach the boundary. Even zero would leave no allowance for a delayed partner test.</p>
+    <p>A negative result gives you a reason to change the plan. It doesn’t establish that anyone collected a file or can read it.</p>
+    <p>So which assumption would you change?</p>
+    <p>Moving the projected threat further away makes the spreadsheet look better without changing what happens to a single salary file. Cutting the privacy requirement to fit the schedule needs a defensible reason from the data owner. Deleting the bank’s copy sooner cannot shorten the useful life of a copy held elsewhere.</p>
+    <p>I’d first look at the rollout order. Perhaps a handful of employers can move their sensitive batches onto an approved protected route while the wider gateway replacement continues. That brings forward the last exposed transfer for those employers. The price is operating two routes and proving that retries cannot quietly send those files back down the old one.</p>
+    <section class="op"><small>MY ENGINEERING TAKE</small>
+    <p>I’d put the retry queue on the migration plan. A payroll file submitted before cutover can leave after it. If a scheduled retry still points at the old endpoint, the last exposed file leaves later than the project plan says.</p></section>
+    <section class="now">
+    <h3>Do this now</h3>
+    <ul>
+    <li>Estimate the privacy lifetime of a new file and the time to move the last sender.</li>
+    <li>Compare their sum with the earliest scenario your risk team wants to test.</li>
+    <li>Find the last retry or fallback path and put its owner on the plan.</li></ul></section>
+    <p>Before you repeat the exercise across every payment flow, check what actually travels down each route. The document attached to a payment may tell a stranger far more than the payment itself.</p>
+    <h2>Sources</h2>
+    <ol>
+    <li><a href="https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf#page=15">NIST IR 8547 · Transition to Post-Quantum Cryptography Standards · harvest now, decrypt later</a></li>
+    <li><a href="https://www.etsi.org/deliver/etsi_tr/104000_104099/104016/01.01.01_60/tr_104016v010101p.pdf#page=31">European Telecommunications Standards Institute · A Repeatable Framework for Quantum-Safe Migrations, Mosca’s inequality</a></li>
+    <li><a href="https://www.nist.gov/cybersecurity-and-privacy/what-post-quantum-cryptography">National Institute of Standards and Technology · What is post-quantum cryptography?</a></li></ol>
+  </article>
+  <nav class="pager" aria-label="The Clock articles">
+    <a href="the-deadline-with-no-date.html">← The deadline with no date</a>
+    <a href="recorded-today-read-later.html">Recorded today, read later →</a>
+  </nav>
+</main>
+<footer>© Revanth Sai Rayapati <a href="#top">Back to top ↑</a></footer>
+<script src="../../assets/js/navigation.js"></script>
+<script src="../../assets/js/animations/clock.js"></script>
+</body>
+</html>

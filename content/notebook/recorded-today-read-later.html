@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#131314">
+<title>Recorded today, read later · The Quantum Particle</title>
+<meta name="description" content="Which part of a payment would still be worth reading years from now?">
+<link rel="icon" href="../../assets/images/mark.svg">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<link rel="stylesheet" href="../../assets/css/clock.css">
+</head>
+<body id="top">
+<svg aria-hidden="true" class="symbols"><defs>
+  <symbol id="out" viewBox="0 0 24 24"><path d="M4 20 20 4M5 4h15v15"/></symbol>
+</defs></svg>
+<header>
+  <div class="mast">
+    <a class="wordmark" href="../../index.html#home">The Quantum Particle</a>
+    <button type="button" id="menu" aria-controls="sections" aria-expanded="false" aria-label="Navigation menu">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+    <nav id="sections" aria-label="Explore my engineering hub">
+      <a href="../../index.html#about"><span>The&nbsp;</span>Particle</a>
+      <a href="../../index.html#notebook" aria-current="page"><span>The&nbsp;</span>Notebook</a>
+    </nav>
+    <a class="social" target="_blank" rel="noopener noreferrer" aria-label="GitHub" href="https://github.com/revanthrsai"><svg viewBox="0 0 24 24" class="solid"><path d="M12 1a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.24.77-.54v-2.1c-3.14.68-3.8-1.33-3.8-1.33-.52-1.3-1.26-1.65-1.26-1.65-1.02-.7.08-.69.08-.69 1.14.08 1.74 1.17 1.74 1.17 1.01 1.73 2.65 1.23 3.3.94.1-.73.4-1.23.72-1.51-2.51-.29-5.15-1.26-5.15-5.6 0-1.24.44-2.25 1.17-3.05-.11-.29-.5-1.44.11-3 0 0 .96-.31 3.1 1.16a10.9 10.9 0 0 1 5.64 0c2.14-1.47 3.1-1.16 3.1-1.16.61 1.56.22 2.71.11 3 .72.8 1.16 1.81 1.16 3.05 0 4.35-2.65 5.31-5.17 5.59.41.35.77 1.04.77 2.1v3.08c0 .3.2.65.78.54A11.25 11.25 0 0 0 12 1Z"/></svg></a>
+    <a class="social" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" href="https://www.linkedin.com/in/revanth-sai-2002/"><svg class="solid" viewBox="0 0 24 24"><path d="M3 2h18q1 0 1 1v18q0 1-1 1H3q-1 0-1-1V3q0-1 1-1m2 7v10h3V9zm1.5-5a1.8 1.8 0 1 0 .001 3.6A1.8 1.8 0 0 0 6.5 4M10 9v10h3v-5c0-3.4 3.6-3.6 3.6-.2V19h3v-6c0-5-4.8-5.1-6.6-3V9z" fill-rule="evenodd"/></svg></a>
+    <a class="contact" href="https://www.linkedin.com/in/revanth-sai-2002/" target="_blank" rel="noopener noreferrer">Get in touch <svg><use href="#out"/></svg></a>
+  </div>
+</header>
+<main class="inner reading">
+  <article>
+    <a class="eyebrow" href="index.html">← The Clock &nbsp; / &nbsp; 1.3</a>
+    <h1>Recorded today, read later</h1>
+    <aside>Which part of a payment would still be worth reading years from now?</aside>
+    <p>Revanth Sai Rayapati · Quantum-safe payments · 1.3</p>
+    <p class="example">Example trade finance route</p>
+    <blockquote>A supplier might happily put an invoice number on a bank statement and fight hard to keep the invoice itself out of a competitor’s hands. The difference is a few lines of commercial detail. Unit prices, order volumes and discounts can tell a rival exactly how much room there is to negotiate.</blockquote>
+    <p>Consider a bank financing a shipment. The importer uploads a supplier invoice to support a request for financing. A trade finance team reviews the document. Once the request is approved, the bank sends a payment instruction to the supplier’s bank.</p>
+    <p>The supplier’s bank receives the payment details it needs. In this example, the original invoice stays with the financing bank. A team tracing only the outgoing payment would never see the document containing the commercial terms.</p>
+    <section class="op"><small>MY ENGINEERING TAKE</small>
+    <p>I’d trace the invoice number in both systems. In the payment message it identifies a document. In the finance portal it may lead to the whole document. That one reference is a useful starting point for finding the boundary between the two.</p></section>
+    <h2>Why would anyone save something they can’t read?</h2>
+    <p>The idea behind <strong>harvest now, decrypt later</strong> is that the opportunity to collect information and the ability to read it can arrive years apart. An observer could keep encrypted traffic today in the hope that future capabilities will make the contents accessible while they still have value. The National Institute of Standards and Technology highlights the risk to long-lived secrets. <sup><a href="https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf">[1]</a></sup></p>
+    <p>For the invoice, several conditions would have to line up. Someone would need access to the relevant traffic, enough information about how the connection was established, and a future capability that defeats the protection used on that connection. The document would also need to remain useful, and any separate protection around the file would still matter.</p>
+    <p>That last condition changes the investigation. Did the importer upload a readable document inside an encrypted connection? Or did the importer encrypt the file separately before uploading it? In the second case, reading the connection alone could still leave the document locked.</p>
+    <h2 id="forward-secrecy">But our connection already has forward secrecy</h2>
+    <p>That’s a good objection. It deserves a precise answer.</p>
+    <p>Suppose the importer’s portal uses Transport Layer Security (TLS), the protocol that protects the connection between a browser and a web service. The browser and server begin with a setup conversation called a handshake. In a typical full TLS 1.3 handshake, they exchange temporary public values that help them establish a secret for the connection. <sup><a href="https://www.rfc-editor.org/rfc/rfc8446.html#appendix-E.1">[2]</a></sup></p>
+    <p>In this example, the server also has a longer-lived private key that it uses to prove its identity. A useful property of the temporary key exchange is <strong>forward secrecy</strong>. If someone obtains that long-lived identity key later, that fact alone should not let them read a past session whose temporary secrets were erased.</p>
+    <h2 id="shor">Where Shor’s algorithm enters the story</h2>
+    <p>The browser and gateway might agree on their secret using X25519, a traditional method based on elliptic curves. <strong>Shor’s algorithm</strong> is a quantum algorithm that, on a sufficiently powerful quantum computer, would undermine the mathematics that protects this kind of agreement. The timing is uncertain. <sup><a href="https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf">[1]</a></sup> <sup><a href="https://www.rfc-editor.org/rfc/rfc10024.html">[3]</a></sup></p>
+    <p>The protection against theft of the identity key doesn’t answer that question. If the session relied solely on a quantum-vulnerable agreement, the recorded setup messages could become useful even though the bank erased the temporary secrets correctly.</p>
+    <p>So when a system inventory says “TLS 1.3,” there’s a follow-up worth asking. Which key agreement did the two endpoints actually use on this route? The version tells you which protocol they spoke. You still need to know what they selected during setup.</p>
+    <h2 id="ml-kem">What would we ask the gateway vendor for?</h2>
+    <p>One concrete option is <strong>X25519MLKEM768</strong>, a hybrid key exchange specified for TLS 1.3 by the Internet Engineering Task Force. It combines X25519 with the <strong>Module-Lattice-Based Key-Encapsulation Mechanism (ML-KEM)</strong>, using the ML-KEM-768 parameter set. Key encapsulation lets one endpoint establish a secret with the other using its public key. <sup><a href="https://www.rfc-editor.org/rfc/rfc10024.html">[3]</a></sup> <sup><a href="https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.203.pdf">[4]</a></sup></p>
+    <p>In this hybrid, the two methods each contribute a secret. TLS uses the combined result to derive keys for the connection. The design aims to keep the traffic confidential if one method remains secure even when the other fails. The file still travels once. The hybrid exchange itself doesn’t sign the invoice or encrypt it twice. <sup><a href="https://www.rfc-editor.org/rfc/rfc10024.html">[3]</a></sup></p>
+    <figure id="viz3"><small>03 &nbsp; / &nbsp; INTERACTIVE EXAMPLE</small>
+    <h3>Where the two secrets meet</h3><div class="switch"><button type="button" aria-pressed="true" onclick="update(this,3,0)">Hybrid</button><button type="button" aria-pressed="false" onclick="update(this,3,1)">Traditional</button></div>
+    <svg viewBox="0 0 520 243" role="img" aria-label="Where the two secrets meet"><g><text x="260" y="31" font-size="15" text-anchor="middle" fill="#aeb9cd" font-weight="600">ONE CONNECTION  /  KEY INPUTS</text><path d="M171 79 C232 79 202 122 252 122" stroke="#a8c7fa" stroke-width="2" fill="none" opacity=".6"/><circle r="5" fill="#a8c7fa" style="offset-path:path('M171 79 C232 79 202 122 252 122');animation-delay:0s" class="signal"/><rect x="17" y="56" width="154" height="46" fill="#a8c7fa" fill-opacity=".10" stroke="#a8c7fa" stroke-opacity=".6" rx="10"/><text x="94" y="85" font-size="17" text-anchor="middle" fill="#a8c7fa" font-weight="600">X25519</text><path d="M171 170 C232 170 202 122 252 122" stroke="#80dfc8" stroke-width="2" fill="none" opacity=".6"/><circle r="5" fill="#80dfc8" style="offset-path:path('M171 170 C232 170 202 122 252 122');animation-delay:0s" class="signal"/><rect x="17" y="147" width="154" height="46" fill="#80dfc8" fill-opacity=".10" stroke="#80dfc8" stroke-opacity=".6" rx="10"/><text x="94" y="176" font-size="17" text-anchor="middle" fill="#80dfc8" font-weight="600">ML-KEM-768</text><path d="M297 122 H365" stroke="#fdd663" stroke-width="2" fill="none" opacity=".6"/><circle r="5" fill="#fdd663" style="offset-path:path('M297 122 H365');animation-delay:1.1s" class="signal"/><rect x="241" y="99" width="68" height="46" fill="#fdd663" fill-opacity=".10" stroke="#fdd663" stroke-opacity=".6" rx="10"/><text x="275" y="128" font-size="17" text-anchor="middle" fill="#fdd663" font-weight="600">Join</text><rect x="365" y="99" width="140" height="46" fill="#f6f7fc" fill-opacity=".10" stroke="#f6f7fc" stroke-opacity=".6" rx="10"/><text x="435" y="128" font-size="17" text-anchor="middle" fill="#f6f7fc" font-weight="600">Traffic keys</text><text x="260" y="221" font-size="18" text-anchor="middle" fill="#80dfc8" font-weight="600">Hybrid exchange</text></g></svg>
+    <figcaption aria-live="polite">Each endpoint combines both secrets locally. TLS derives keys from the result and the handshake. The secrets are never sent along these lines.</figcaption><button class="replay" onclick="replay(this.closest('figure'))">↻ Replay</button></figure>
+    <h2>Where does the invoice go next?</h2>
+    <p>Draw the route for the example bank. Start at the importer’s browser. The first connection ends at the bank’s web gateway, which opens the incoming request and forwards it to a document service over a separate connection. That service passes the file to a review system.</p>
+    <p>Now draw the outgoing transfer on a separate line. The payment message carries an invoice reference. The commercial terms travelled on the first line.</p>
+    <p>If you upgrade only the connection between the two banks, you can report a successful payments upgrade while leaving the importer’s upload path exactly as it was.</p>
+    <p>Moving the stored invoice into a better-protected archive is useful too. It addresses a different copy. It can’t change a transmission that an outside observer might already have retained.</p>
+    <h2>Where I’d spend the first engineering day</h2>
+    <p>I’d start with the team that owns the document upload. Confirm which fields the bank actually needs. Removing unnecessary detail reduces what every downstream system receives, although trade reviewers may need the complete original for their work.</p>
+    <p>Where the full document is essential, test whether each connection can negotiate the hybrid group under the bank’s policy. Check which browsers, gateways and internal services can support it. A gateway accepting a new method tells you little about the second connection it opens.</p>
+    <p>Separate file encryption may make sense when an intermediary needs to forward a document without reading it. That choice adds a key-management obligation and can disrupt services that inspect the contents. The team must decide which components genuinely need access before choosing that design.</p>
+    <section class="now">
+    <h3>Do this now</h3>
+    <ul>
+    <li>Trace a synthetic invoice and its reference through an approved test environment.</li>
+    <li>Mark every place the full file is readable and every point where a connection ends.</li>
+    <li>Check which key exchange each connection actually negotiates, including fallback.</li></ul></section>
+    <p>You now have a specific answer to “What are we protecting?” It might be a document that never entered the interbank payment system.</p>
+    <p>Now imagine that years later, a customer disputes the signed payment instruction. At that point, the bank might be perfectly happy to show the record. The hard part will be proving it’s genuine.</p>
+    <h2>Sources</h2>
+    <ol>
+    <li><a href="https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf">NIST IR 8547 · Transition to Post-Quantum Cryptography Standards</a></li>
+    <li><a href="https://www.rfc-editor.org/rfc/rfc8446.html#appendix-E.1">Internet Engineering Task Force · Transport Layer Security 1.3, appendix E.1</a></li>
+    <li><a href="https://www.rfc-editor.org/rfc/rfc10024.html">Internet Engineering Task Force · Post-Quantum Traditional Hybrid Key Agreement Mechanisms for TLS 1.3</a></li>
+    <li><a href="https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.203.pdf">National Institute of Standards and Technology · Module-Lattice-Based Key-Encapsulation Mechanism Standard</a></li></ol>
+  </article>
+  <nav class="pager" aria-label="The Clock articles">
+    <a href="you-may-already-be-late.html">← You may already be late</a>
+    <a href="the-forged-signature-of-tomorrow.html">The forged signature of tomorrow →</a>
+  </nav>
+</main>
+<footer>© Revanth Sai Rayapati <a href="#top">Back to top ↑</a></footer>
+<script src="../../assets/js/navigation.js"></script>
+<script src="../../assets/js/animations/clock.js"></script>
+</body>
+</html>
