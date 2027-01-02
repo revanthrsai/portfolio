@@ -1,26 +1,23 @@
 (() => {
-  // Small, local demonstration of a binary measurement distribution.
-  const chance = document.querySelector('#chance');
-  const percent = document.querySelector('#percent');
-  const result = document.querySelector('#result');
-  const readings = document.querySelector('#readings');
-  const dots = Array.from({length:100}, () => readings.appendChild(document.createElement('i')));
-  const zero = result.appendChild(document.createElement('span'));
-  const one = result.appendChild(document.createElement('span'));
-  function measure() {
-    let count = 0;
-    const p = chance.valueAsNumber;
-    percent.value = p + '%';
-    chance.setAttribute('aria-valuetext', percent.value);
-    for (const dot of dots) {
-      const hit = Math.random() * 100 < p;
-      if (hit) count++;
-      dot.classList.toggle('one', hit);
+  const menu = document.getElementById('menu')
+  const mast = menu.closest('.mast')
+  function closeMenu() { menu.setAttribute('aria-expanded','false') }
+  menu.addEventListener('click', () => {
+    menu.setAttribute('aria-expanded', menu.getAttribute('aria-expanded') !== 'true')
+  })
+  document.addEventListener('click', event => {
+    if (!menu.contains(event.target)) closeMenu()
+  })
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
+      closeMenu()
+      menu.focus()
     }
-    zero.textContent = '0 measured ' + (100-count) + '×';
-    one.textContent = '1 measured ' + count + '×';
-  }
-  chance.addEventListener('input', measure);
-  document.querySelector('#measure').addEventListener('click', measure);
-  measure();
+  })
+  mast.addEventListener('focusout', event => {
+    if (event.relatedTarget && !mast.contains(event.relatedTarget)) closeMenu()
+  })
+  matchMedia('(max-width:999px)').addEventListener('change',closeMenu)
+  window.addEventListener('hashchange',closeMenu)
+
 })();

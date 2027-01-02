@@ -32,7 +32,7 @@ lesson(14,
 'Would an empty sample mean zero errors?',
 'It means you have no estimate. Dividing by zero gives no rate. A dashboard that reports zero in this situation makes a silent detector look wonderfully reliable.',
 'Run the link review',
-'Hold disagreements at eight and change the sample size. Then try the same sample under different alarm policies. The Observatory uses a simplified 11% rule. This exercise deliberately lets you change the rule.',
+'Hold disagreements at eight and change the sample size. Then try the same sample under different alarm policies. The default here is a simplified 11% rule. This exercise deliberately lets you change the rule.',
 [['Compared positions','400 positions','40 positions','100 positions','No sample'],['Disagreements','8 errors','4 errors','11 errors','0 errors'],['Illustrative threshold','11%','5%','15%']],
 (i,j,k)=>{
  const n=[400,40,100,0][i],e=[8,4,11,0][j],limit=[11,5,15][k]

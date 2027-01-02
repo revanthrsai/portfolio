@@ -1,28 +1,5 @@
 (() => {
   const el = id => document.getElementById(id)
-  const terms = [
-    ['Superposition','A combination of quantum states whose amplitudes can interfere.'],
-    ['Entanglement','A joint quantum state that cannot be reduced to independent states for its parts.'],
-    ['Decoherence','Loss of quantum coherence through interactions with the environment.'],
-    ['Lattice','A regular array of points extending through space.'],
-    ['BB84','A quantum key distribution protocol using two measurement bases.'],
-    ['QBER','The fraction of compared sifted bits that disagree.'],
-    ['ML-KEM','A standardized mechanism for establishing a shared secret.'],
-    ['Wavefunction','A mathematical description used to predict measurement probabilities.'],
-    ['ML-DSA','A standardized post-quantum digital signature scheme.']
-  ]
-  for (let i=0; i<3; i++) {
-    const track = el('wall').appendChild(document.createElement('div'))
-    for (const [term, meaning] of terms.slice(i*3,i*3+3)) {
-      const button = track.appendChild(document.createElement('button'))
-      button.textContent = term
-      button.onclick = () => el('definition').textContent = term+' · '+meaning
-    }
-  }
-  el('motion').onclick = () => {
-    const paused = el('wall').classList.toggle('paused')
-    el('motion').textContent = paused ? 'Resume motion' : 'Pause motion'
-  }
   let done = new Set(), current = 0, saved = true
   try {
     const state = JSON.parse(localStorage.getItem('particle-notes') || '{}')
@@ -77,14 +54,15 @@
     update()
   }
 
-  // Landing sections scroll together. A lesson or instrument takes over the main view.
-  const landing = ['home','particle','notebook','workshop','observatory','humour']
-  const views = {
-    learning:['learning','notebook'], note:['study','notebook'],
-    translation:['translation','workshop'], sandbox:['inspector','workshop'],
-    qubit:['instrument','observatory'], fiber:['instrument','observatory'], vault:['instrument','observatory']
+  const landing = ['home','particle','notebook']
+  const views = {learning:['learning','notebook'], note:['study','notebook']}
+  const aliases = {particle:'about',contact:'home'}
+  // Preserve bookmarks and Academy links to retired pages.
+  const redirects = {
+    humour:'notebook',project:'learning',workshop:'learning',observatory:'learning',instrument:'learning',
+    translation:'note/25',inspector:'note/21',sandbox:'note/21',
+    qubit:'note/2',fiber:'note/13',vault:'note/20'
   }
-  const aliases = {particle:'about',project:'workshop',contact:'home'}
   const main = document.querySelector('main')
   const header = document.querySelector('header')
   const tabs = [...header.querySelectorAll('nav a')]
@@ -99,12 +77,16 @@
     if(main.classList.contains('inner')) return
     const line = header.offsetHeight + innerHeight*.23
     const active = tabs.filter(link=>document.querySelector(link.hash).getBoundingClientRect().top<=line).at(-1)
-    highlight(scrollY+innerHeight>=document.documentElement.scrollHeight-2?'humour':active?.hash.slice(1))
+    highlight(scrollY+innerHeight>=document.documentElement.scrollHeight-2?'notebook':active?.hash.slice(1))
   }
   function route(event) {
-    const [raw,arg] = location.hash.slice(1).split('/')
+    const hash=location.hash.slice(1)
+    const key=hash.split('/')[0]
+    const legacy=Object.hasOwn(redirects,key) ? redirects[key] :
+      !hash && new URLSearchParams(location.search).has('message') ? 'note/21' : null
+    if(legacy) history.replaceState(null,'','#'+legacy)
+    const [raw,arg] = (legacy || hash).split('/')
     let page = Object.hasOwn(aliases,raw)?aliases[raw]:raw
-    if (!page && workshop.incoming) page='sandbox'
     if(page==='notebook' && arg==='return') page='learning'
     const index = Number(arg)-1
     if(page==='note' && !(Number.isInteger(index) && notes[index])) page='learning'
@@ -113,7 +95,6 @@
     const wasInner = main.classList.contains('inner')
     main.classList.toggle('inner',child)
     for(const section of main.children) section.hidden=child ? section.id!==views[page][0] : !landing.includes(section.id)
-    for(const id of ['qubit','fiber','vault']) el(id).hidden=page!==id
     if(!child) {
       document.title='Revanth Sai Rayapati — The Quantum Particle'
       const target=el(page)
@@ -126,12 +107,9 @@
       return
     }
     if(page==='note') read(index)
-    if(page==='sandbox' && arg==='payment') {
-      workshop.carryPayment()
-    }
     const view = el(views[page][0])
     highlight(views[page][1])
-    const title = page==='note'?notes[index][0]:(view.id==='instrument'?el(page):view).querySelector('h2,h3').textContent
+    const title = page==='note'?notes[index][0]:view.querySelector('h2,h3').textContent
     document.title = title+' — The Quantum Particle'
     view.tabIndex=-1
     view.focus({preventScroll:true})
@@ -143,40 +121,4 @@
   addEventListener('scroll',track,{passive:true})
   addEventListener('resize',track)
   route()
-
-  function send() {
-    const eve = el('eve').checked
-    const errors = (eve?88:4)+Math.floor(Math.random()*(eve?25:9))
-    const rate = errors/4
-    el('beam').innerHTML = Array.from('↕↔↗↖↕↔↗↖',(s,i)=>`<i style="animation-delay:${i*.15}s">${s}</i>`).join('')
-    el('rate').value = rate
-    el('rate').classList.toggle('warn',rate>11)
-    el('alert').textContent = errors+'/400 · '+rate+'% QBER · '+(rate>11?'Wire transfer aborted — simulated Eve active':'Channel passed the demo check')
-  }
-  el('send').onclick = el('eve').onchange = send
-  el('rail').oninput = () => {
-    const modern = el('rail').value==='1'
-    el('rail').setAttribute('aria-valuetext',modern?'ML-KEM-768':'RSA-2048')
-    el('plan').textContent = modern?'ML-KEM-768 establishes a shared secret. Test handshake capacity and peer support. A separate signature still authenticates the payment.':'RSA-2048 · Inventory legacy key transport endpoints and their partners. Keep message parsing and ledger rules separate from the channel upgrade.'
-    el('model').classList.toggle('lattice',modern)
-    el('model').innerHTML = modern?Array.from({length:7},(_,i)=>`<i style="transform:translateZ(${i*20-60}px)"></i>`).join(''):''
-  }
-  el('rail').oninput()
-  let joke
-  el('observe').onclick = () => {
-    const pool = jokes.filter(j=>j!==joke)
-    joke = joke ? pool[Math.floor(Math.random()*pool.length)] : jokes.find(j=>j.id===4)
-    el('copy').hidden = false
-    el('wave').hidden = true
-    const line = document.createElement('span')
-    line.textContent = joke.setup+' '+joke.punchline
-    el('joke').replaceChildren(line)
-    el('observe').textContent = 'Next Particle →'
-    el('copy').textContent = 'Copy Punchline'
-  }
-  el('copy').onclick = async () => {
-    const text = el('joke').textContent+' — via thequantumparticle.com'
-    try { await navigator.clipboard.writeText(text); el('copy').textContent = 'Copied ✓' }
-    catch { window.prompt('Copy this joke',text) }
-  }
 })()

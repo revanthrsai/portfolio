@@ -33,7 +33,7 @@ const course = (() => {
     11:['A pilot is due in month 12. Preparation takes eight months and review takes three. What is the latest start?','Month 1','Month 4','Reserve the review first. Preparation must finish by month 9, so it must begin by month 1.'],
     12:['A provider powers both a statement signer and a session service. Which inventory layout helps plan releases?','Separate uses linked to one provider','One row with only the provider name','Each use has its own inputs, downstream readers, owners and acceptance tests.'],
     13:['Alice and Bob record the same digit in a column with different bases. Do they keep that column?','Discard it in this protocol','Keep it because the digits agree','A chance match in an incompatible basis is still outside the sifted set. They compare basis choices to decide eligibility.'],
-    14:['A sample contains eleven errors in one hundred comparisons. Does the Observatory rule of strictly above 11% trigger?','No, it equals the threshold','Yes, it exceeds the threshold','Eleven divided by one hundred is exactly 11%. A real policy must specify the boundary and statistical treatment.'],
+    14:['A sample contains eleven errors in one hundred comparisons. Does the sample rule of strictly above 11% trigger?','No, it equals the threshold','Yes, it exceeds the threshold','Eleven divided by one hundred is exactly 11%. A real policy must specify the boundary and statistical treatment.'],
     15:['A trial has 120 matched pairs and reserves 25% for checks. How many candidate pairs remain?','90','30','Thirty are used for checks. Ninety remain before further processing. This count alone says nothing about the final secret length.'],
     16:['A channel has 20 dB loss. The detector records half the arrivals. How many clicks do you expect from 100,000 trials?','500','1,000','One percent reaches the receiver. Of the 1,000 arrivals on average, half produce clicks.'],
     17:['The station starts with four blocks, draws one per hour and receives its first delivery at hour six. How many requests miss supply before then?','Two','Zero','The reserve covers hours zero through three. Hours four and five are unserved even if the next pass succeeds.'],
@@ -56,10 +56,6 @@ const course = (() => {
     const [title,idea,bank,question,answer] = notes[n-1]
     checks = [...checks,cases[n]]
     const minutes = Math.max(3,Math.ceil(words([opening,story,idea,think,reveal,task,example,bank,checks.flat().join(' '),teach].join(' '))/180)+1)
-    const related = n===2 ? ['qubit','Try 100 measurements'] :
-      [3,13,14,16].includes(n) ? ['fiber',n===14?'Test this live in Instrument 2':'Try the fiber simulator'] :
-      [8,18,19,20].includes(n) ? ['vault','Explore the vault'] :
-      [21,23,25,26,30].includes(n) ? ['sandbox','Compare payment signatures'] : null
     function render() {
       return `<div class="status">Module ${String(n).padStart(2,'0')} · ${acts[Math.floor((n-1)/6)]} · ${minutes} min with practice</div>
         <h3>${title}</h3><div class="first-lesson">
@@ -80,7 +76,6 @@ const course = (() => {
         <details><summary>${question}</summary><p>${answer}</p></details>
         <h4>Check your understanding</h4><div class="checks"></div>
         <aside><strong>Explain it in your own words</strong><p>${teach}</p></aside>
-        ${related?'<a class="primary" href="#'+related[0]+'">'+related[1]+' →</a>':''}
         <p class="reading">Further reading · ${sources[n].map(i=>'<a href="'+refs[i][1]+'" target="_blank" rel="noopener noreferrer">'+refs[i][0]+' ↗</a>').join(' · ')}</p>
         </div>`
     }

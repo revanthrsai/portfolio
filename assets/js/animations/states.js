@@ -136,11 +136,11 @@
     }
   }
 
-  const night=['#4767db','#479eff','#20c7dc','#61ffd4','#dcfff7','#ffca80'];
-  const day=['#234b98','#2255a1','#007d98','#00725e','#003a41','#bc540b'];
+  const style=getComputedStyle(document.documentElement);
+  const colors=['violet','accent','teal','yellow','ink','coral'].map(name=>style.getPropertyValue('--'+name).trim());
   const glowLayer = document.createElement('canvas');
   const glow = glowLayer.getContext('2d');
-  let lightMode, colors, t, sway, tilt, change, teaching, flow;
+  let t, sway, tilt, change, teaching, flow;
   const pointer = {x:-999,y:-999,energy:0};
 
   function halo(x,y,r,color,opacity) {
@@ -170,7 +170,7 @@
     if(fade<=0) return;
     const size=p.size*(1+.12*sparkle);
     ctx.fillStyle=colors[p.tint];
-    ctx.globalAlpha=min(1,intensity*fade*p.brightness*(.85+.27*sparkle)*(lightMode?1.18:1));
+    ctx.globalAlpha=min(1,intensity*fade*p.brightness*(.85+.27*sparkle));
     ctx.fillRect(x-size*.5,y-size*.5,size,size);
   }
 
@@ -290,31 +290,23 @@
     for(let i=0;i<wave.length;i++)wave[i]=sin(t*1.67+i*.025);
     const state=teaching>=.5?'State 1':'State 0';
     if(caption.textContent!==state)caption.textContent=state;
-    const poseIndex=teaching>=.5?'1':'0';
-    if(stage.parentElement.dataset.pose!==poseIndex)stage.parentElement.dataset.pose=poseIndex;
     caption.style.opacity=String(1-change**4);
     ctx.clearRect(0,0,500,460);
-    ctx.globalCompositeOperation=lightMode?'source-over':'lighter';
-    halo(171,176,160,colors[1],lightMode?.05:.115);
+    ctx.globalCompositeOperation='lighter';
+    halo(171,176,160,colors[1],.115);
     halo(300,267,188,colors[3],.064);
     pose();
     transformLesson();
 
     // A reduced copy blooms only the bright details, leaving the outlines sharp.
-    if(!lightMode) {
-      glow.clearRect(0,0,glowLayer.width,glowLayer.height);
-      glow.drawImage(canvas,0,0,glowLayer.width,glowLayer.height);
-      ctx.globalAlpha=.64;
-      ctx.drawImage(glowLayer,0,0,500,460);
-    }
+    glow.clearRect(0,0,glowLayer.width,glowLayer.height);
+    glow.drawImage(canvas,0,0,glowLayer.width,glowLayer.height);
+    ctx.globalAlpha=.64;
+    ctx.drawImage(glowLayer,0,0,500,460);
     lights();
   }
 
   let built=false, visible=false, still=reduce.matches, frame=0, elapsed=0, last=null, lastPointer=0;
-  function palette() {
-    lightMode=document.documentElement.dataset.theme==='photon';
-    colors=lightMode?day:night;
-  }
   function resize() {
     const width=canvas.clientWidth;
     if(!width)return;
@@ -353,7 +345,6 @@
     } else frame=requestAnimationFrame(tick);
   }
   stage.hidden=false;
-  palette();
   resize();
   new ResizeObserver(resize).observe(canvas);
   new IntersectionObserver(([entry])=>{
@@ -362,10 +353,6 @@
   }).observe(stage);
   document.addEventListener('visibilitychange',play);
   reduce.addEventListener('change',play);
-  document.addEventListener('themechange',()=>{
-    palette();
-    if(built && visible)draw(elapsed);
-  });
   document.querySelector('#about').addEventListener('pointermove',event=>{
     if(still || !visible)return;
     const b=canvas.getBoundingClientRect();

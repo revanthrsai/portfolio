@@ -32,7 +32,7 @@ lesson(26,
 (s,b,c)=>{
  const raw=[[64],[3309],[64,3309]][s],encoded=raw.reduce((sum,x)=>sum+4*Math.ceil(x/3),0)
  const body=[1200,3000,6000][b],limit=4096*2**c,total=body+encoded
- return [fmt(total)+' bytes · '+(total>limit?'over by '+fmt(total-limit):fmt(limit-total)+' free'),fmt(body)+' original bytes plus '+fmt(encoded)+' encoded bytes. Compare with the Workshop, where you can inspect the actual sample text.',bar(total,limit,'Queue capacity in bytes')]
+ return [fmt(total)+' bytes · '+(total>limit?'over by '+fmt(total-limit):fmt(limit-total)+' free'),fmt(body)+' original bytes plus '+fmt(encoded)+' encoded bytes.',bar(total,limit,'Queue capacity in bytes')]
 },
 'Check the other boundaries',
 'With a 1,200-byte body and ML-DSA-65, the total is 1,200 + 4,412 = 5,612 bytes. A 4 KiB queue is short by 1,516 bytes. An 8 KiB queue has 2,580 bytes left. The payment itself is still $400.</p><p>Follow the serialized example through the API gateway, broker, downstream reader and audit store. Each can apply a different limit. Check whether the limit counts the body alone, an envelope or the final transmitted frame. A demonstration limit of 4 KiB is an assumption for this lesson.',

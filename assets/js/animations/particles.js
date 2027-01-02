@@ -14,32 +14,34 @@
    const c=document.createElement('canvas');c.width=width*d;c.height=height*d;
    const g=c.getContext('2d');g.scale(d,d);g.globalCompositeOperation='lighter';return g
   }
-  function dot(g,x,y,size,alpha,color='#68ffda'){
+  function dot(g,x,y,size,alpha,color=blue){
    g.fillStyle=color;g.globalAlpha=Math.min(1,alpha);g.fillRect(x-size/2,y-size/2,size,size)
   }
   function light(g,x,y,r,c,a){
    const grad=g.createRadialGradient(x,y,0,x,y,r);grad.addColorStop(0,c);grad.addColorStop(1,c+'00');g.fillStyle=grad;g.globalAlpha=a;g.fillRect(x-r,y-r,2*r,2*r)
   }
 
-  let photon=document.documentElement.dataset.theme==='photon';
-  let scatter=0, switchedAt=-Infinity;
+  const style=getComputedStyle(document.documentElement);
+  const tone=name=>style.getPropertyValue('--'+name).trim();
+  const [blue,coral,yellow,violet,teal]=['accent','coral','yellow','violet','teal'].map(tone);
+  const rgb=hex=>hex.slice(1).match(/../g).map(channel=>parseInt(channel,16));
   const scenes = [
-    {name:'Singularity', rgb:[[101,255,218],[25,207,168],[64,142,255]], day:[[0,112,94],[14,153,133],[15,93,160]]},
-    {name:'Spiral',      rgb:[[188,170,255],[118,94,255],[56,213,255]], day:[[63,56,157],[115,82,196],[0,120,155]]},
-    {name:'Trefoil',     rgb:[[255,206,145],[255,130,62],[255,64,85]], day:[[161,65,7],[208,108,24],[154,40,64]]}
+    {name:'Singularity', rgb:[blue,teal,violet].map(rgb)},
+    {name:'Spiral', rgb:[blue,violet,coral].map(rgb)},
+    {name:'Trefoil', rgb:[yellow,coral,violet].map(rgb)}
   ];
   const sceneLength = 5000;
   const morphLength = 950;
   const fields = [[], [], []];
   const pointer = {active:false, age:0, x:0, y:0, lastX:0, lastY:0};
-  let from=0, scene=0, mix=1, palette;
+  const firstScene=scenes.findIndex(s=>s.name==='Trefoil');
+  let from=firstScene, scene=firstScene, mix=1, palette;
   const ease = t => {
     t=Math.max(0, Math.min(1,t));
     return t*t*(3-2*t);
   };
   function color(i) {
-    const mode=photon?'day':'rgb';
-    const rgb=scenes[from][mode][i].map((a,j)=>Math.round(a+(scenes[scene][mode][i][j]-a)*mix));
+    const rgb=scenes[from].rgb[i].map((a,j)=>Math.round(a+(scenes[scene].rgb[i][j]-a)*mix));
     return '#' + rgb.map(v=>v.toString(16).padStart(2,'0')).join('');
   }
 
@@ -96,9 +98,9 @@
     for (let i=0;i<w*h/510;i++) {
       const x=rand()*w,y=rand()*h,s=rand()**6*1.9+.45;
       const intensity=Math.min(1,Math.hypot(x-cx,y-cy)/(r*3));
-      const tint=photon ? '#387e81' : (i%4?'#92d5dd':'#ecffff');
-      dot(stars,x,y,s,rand()*(.64-.48*intensity)*(photon?.75:1),tint);
-      if(s>2)light(stars,x,y,6,photon?'#369d9d':'#88dfd6',.09);
+      const tint=i%4?blue:yellow;
+      dot(stars,x,y,s,rand()*(.64-.48*intensity),tint);
+      if(s>2)light(stars,x,y,6,teal,.09);
     }
     // The fine paths and pinpricks rotate as a single layer.
     paths=layer(800,800,Math.min(2,scale*r/200+.5));
@@ -106,18 +108,18 @@
     for(let j=0;j<12;j++){
       paths.beginPath();
       paths.ellipse(0,0,218+j*9,48+j*4,.15*cos(j),0,tau);
-      paths.strokeStyle=photon?'#126e7e':'#d2f4ff';
+      paths.strokeStyle=blue;
       paths.lineWidth=.52;
       paths.globalAlpha=.105;
       paths.stroke();
     }
-    for(const p of fields[0])if(p.size>2.3)light(paths,p.x,p.y,7,photon?'#366a95':'#cdeaff',.11);
+    for(const p of fields[0])if(p.size>2.3)light(paths,p.x,p.y,7,blue,.11);
   }
 
   function updateTargets() {
     palette=[color(0),color(1),color(2)];
     inks=palette.map(hex=>hex.slice(1).match(/../g).map(s=>parseInt(s,16)));
-    inks.push(photon?[17,50,68]:[234,255,255]);
+    inks.push(rgb(blue));
     for(const p of fields[1]) {
       const a=p.targets[from], b=p.targets[scene];
       p.x=a[0]+(b[0]-a[0])*mix;
@@ -139,24 +141,11 @@
     pixels=dust.data;
   }
 
-  // In Photon, the dots deposit ink on paper. In Dark Matter, they add light.
-  // Preserve partial pixel coverage in either mode for smooth subpixel movement.
   function stamp(n, a, ink) {
-    if (photon) {
-      const covered = pixels[n+3];
-      const deposit = (255-covered)*Math.min(1, a*1.6);
-      if (deposit < .5) return;
-      const weight = deposit/(covered+deposit);
-      for (let channel=0;channel<3;channel++) {
-        pixels[n+channel] += (ink[channel]-pixels[n+channel])*weight;
-      }
-      pixels[n+3] += deposit;
-    } else {
-      pixels[n] += ink[0]*a;
-      pixels[n+1] += ink[1]*a;
-      pixels[n+2] += ink[2]*a;
-      pixels[n+3] = 255;
-    }
+    pixels[n] += ink[0]*a;
+    pixels[n+1] += ink[1]*a;
+    pixels[n+2] += ink[2]*a;
+    pixels[n+3] = 255;
   }
 
   function speck(x,y,size,alpha,ink) {
@@ -207,10 +196,7 @@
        if(abs(p.dx)+abs(p.dy)+abs(p.vx)+abs(p.vy)<.08)
          p.dx=p.dy=p.vx=p.vy=0;
      }
-     // A reversible radial sweep, independent of the pointer's spring motion.
-     const spread=scatter*(p.mass-.36);
-     const X=hx+p.dx+(hx+.25*hy)*spread;
-     const Y=hy+p.dy+(hy-.25*hx)*spread;
+     const X=hx+p.dx, Y=hy+p.dy;
      const heat=Math.min(1,(abs(p.vx)+abs(p.vy))*.004);
      if(heat>.36 && p.size>1.7){
        dot(ctx,X-p.vx*.018,Y-p.vy*.018,p.size*.8,heat*.31,glow);
@@ -221,10 +207,10 @@
    }
   }
 
-  const home=$('#home'), orbit=$('.orbit'), label=$('#label');
+  const home=$('#home'), orbit=$('.orbit');
   const root=document.documentElement;
   const spark=$('#spark'), quote=$('.identity p');
-  const revealed=[$('header'), $('h1'), $('.field'), label];
+  const revealed=[$('header'), $('h1'), $('.field'), $('.identity .primary')];
   let quoteX, quoteY, magnify, opening=root.classList.contains('arriving'), started, elapsed=0, prev=null;
   let visible=!home.hidden, raf=0;
   const openingLength=2850;
@@ -284,7 +270,7 @@
     if (!w || !h) return;
     ctx.clearRect(0,0,w,h);
     ctx.save();
-    ctx.globalCompositeOperation=photon?'source-over':'lighter';
+    ctx.globalCompositeOperation='lighter';
     ctx.drawImage(stars.canvas,0,0,w,h);
     ctx.translate(cx+offset[0],cy+offset[1]);
     ctx.scale(r/200,r/200);
@@ -292,8 +278,8 @@
     const burst=pulse<2?sin(pulse*1.57)*(2-pulse):0;
     const tilt=-.43+.08*sin(time*.34)+offset[1]*.006;
     const brush=Math.min(94,Math.max(53,14200/r));
-    light(ctx,0,0,365,mid,photon?.074:.089);
-    light(ctx,0,0,125,mid,photon?.12:.16);
+    light(ctx,0,0,365,mid,.089);
+    light(ctx,0,0,125,mid,.16);
     ctx.globalAlpha=1;
     ctx.save();
     ctx.rotate(tilt);
@@ -318,18 +304,12 @@
       dot(ctx,X,Y,1+i%4*.34,.42+.37*sin(time*2+i),bright);
       if(i%21===0)light(ctx,X,Y,7,mid,.34);
     }
-    const core=1+.09*sin(time*1.7)+burst+scatter;
+    const core=1+.09*sin(time*1.7)+burst;
     light(ctx,0,0,66*core,mid,.42);
     light(ctx,0,0,24*core,bright,.8);
     light(ctx,0,0,10*core,'#ffffff',1);
-    if(photon) {
-      ctx.fillStyle='#fff';
-      ctx.beginPath();
-      ctx.arc(0,0,3.6*core,0,tau);
-      ctx.fill();
-    }
     ctx.scale(1,.024);
-    light(ctx,0,0,155*core,photon?'#ffffff':bright,.56);
+    light(ctx,0,0,155*core,bright,.56);
     ctx.restore();
   }
 
@@ -362,13 +342,10 @@
       const dt=Math.min(.06,delta/1000);
       time+=dt;
       pulse+=dt;
-      const phase=Math.max(0,Math.min(1,(now-switchedAt)/1100));
-      scatter=phase<1 ? .54*sin(Math.PI*Math.sqrt(phase))*(1-phase) : 0;
-      const index=Math.floor(elapsed/sceneLength)%scenes.length;
+      const index=(firstScene+Math.floor(elapsed/sceneLength))%scenes.length;
       if (index!==scene) {
         from=scene;
         scene=index;
-        label.textContent=scenes[scene].name;
         mix=0;
       }
       if(mix<1) {
@@ -387,22 +364,13 @@
     prev=null;
     if(!reduce.matches && !document.hidden && visible) raf=requestAnimationFrame(tick);
   }
-  document.addEventListener('themechange', () => {
-    photon=root.dataset.theme==='photon';
-    switchedAt=visible && !reduce.matches && !opening ? performance.now() : -Infinity;
-    scatter=0;
-    updateTargets();
-    backdrop();
-    paint();
-  });
   reduce.addEventListener('change', () => {
     if(reduce.matches){
       finish();
       release();
-      scene=from=elapsed=time=0;
-      pulse=3; mix=1; scatter=0; switchedAt=-Infinity;
+      scene=from=firstScene; elapsed=time=0;
+      pulse=3; mix=1;
       offset=[0,0];
-      label.textContent=scenes[0].name;
       resize();
     }
     run();
@@ -433,15 +401,20 @@
   observer.observe(orbit);
   observer.observe(sky);
 
+  // Static Notebook illustrations share the particle tools without another animation loop.
   document.querySelectorAll('.plate canvas').forEach(el=>{
-    el.width=1100;el.height=610;
+    el.width=1100;
+    el.height=610;
     const g=el.getContext('2d');
+    if (!g) return;
+    const iso=el.closest('.iso');
+    const colors=iso ? [teal,yellow] : [violet,coral];
     for(let j=0;j<22000;j++){
       const x=rand()*1100,k=rand()*2-1;
-      const y=305+sin(x/170+3*k)*112+normal()*13+k*118;
-      g.globalAlpha=rand()*.42;
-      g.fillStyle=j%4?'#4cfada':'#68acff';
-      g.fillRect(x,y,2,2);
+      const y=iso ? 305+sin(x/170+3*k)*112+normal()*13+k*118
+                  : 305+(j%2?1:-1)*sin(x/130+k*.45)*156+normal()*16;
+      dot(g,x,y,2,rand()*.76,colors[j%4?0:1]);
     }
   });
+
 })();

@@ -83,8 +83,8 @@ const bitsLesson = {
       <aside><strong>Explain it in your own words</strong>
         <p>A friend says, “A qubit is just a coin under a cup.” Explain why they might think that. Then describe the one change to the detectors that shows what the analogy misses.</p>
       </aside>
-      <p>In Module 2, we’ll ask what happens if you measure the same qubit twice. For now, try changing the odds in the Observatory and see how much the counts vary across batches.</p>
-      <a class="primary" href="#qubit">Open the qubit simulator →</a>
+      <p>In Module 2, we’ll ask what happens if you measure the same qubit twice.</p>
+      <a class="primary" href="#note/2">Try repeated measurements →</a>
       <p class="reading">Optional reading · <a href="https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/single-systems/quantum-information" target="_blank" rel="noopener noreferrer">IBM Quantum Learning · Quantum information ↗</a></p>
     </div>`
   },
